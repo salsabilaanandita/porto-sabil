@@ -111,62 +111,61 @@ export default function Projects() {
   return (
     <section
       id="project"
-      className="relative py-24 sm:py-28 max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#e5e5ea] overflow-hidden"
+      className="relative py-24 sm:py-32 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#e5e5ea]/80 overflow-hidden"
     >
-      {/* Section Header with Integrated Slide Controls (Clean & Unobtrusive) */}
+      {/* Section Header with Integrated Slide Controls */}
       <ScrollReveal direction="up" delay={0}>
-        <div className="mb-8 sm:mb-12 relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+        <div className="mb-10 sm:mb-14 relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
           <div>
-            <div className="flex items-center gap-3 mb-3">
+            <div className="flex items-center gap-3 mb-4">
               <span className="text-xs font-mono font-bold text-[#0071e3] tracking-widest uppercase">
                 03
               </span>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#6e6e73]">
+              <span className="text-xs font-mono uppercase tracking-widest text-[#86868b]">
                 PROYEK PILIHAN
               </span>
               <div className="h-[1px] w-12 bg-[#e5e5ea]" />
             </div>
 
-            <div className="group inline-block cursor-pointer transition-transform duration-300 hover:-translate-y-1">
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-semibold tracking-tight text-[#111111] leading-[1.15] max-w-2xl">
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] leading-[1.15] max-w-2xl">
                 Kumpulan proyek aplikasi web, API &amp; sistem yang telah dibangun.
               </h2>
-              <div className="h-[2px] w-0 group-hover:w-full bg-[#0071e3] transition-all duration-500 rounded-full mt-2.5 opacity-0 group-hover:opacity-100" />
             </div>
           </div>
 
-          {/* Navigation Controller in Header (Cohesive Sky Glass Island - Theme Matched) */}
+          {/* Navigation Controller in Header */}
           <div className="flex items-center gap-3 shrink-0 self-start md:self-end">
-            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 backdrop-blur-xl border border-sky-200/60 shadow-[0_4px_20px_rgba(0,113,227,0.08)] select-none">
-              {/* Project Counter with Pulsing Sky-Blue Indicator */}
+            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e5e5ea] shadow-xs select-none">
+              {/* Project Counter */}
               <div className="flex items-center gap-2 px-3 py-1 font-mono text-xs">
-                <span className="w-2 h-2 rounded-full bg-[#0071e3] animate-pulse" />
-                <span className="font-extrabold text-[#0071e3] text-sm">0{activeProjectIndex + 1}</span>
+                <span className="w-2 h-2 rounded-full bg-[#0071e3]" />
+                <span className="font-bold text-[#111111] text-sm">0{activeProjectIndex + 1}</span>
                 <span className="text-slate-300 font-normal">/</span>
-                <span className="text-slate-500 font-semibold text-xs">0{numProjects}</span>
+                <span className="text-[#86868b] font-medium text-xs">0{numProjects}</span>
               </div>
 
               {/* Subtle Glass Divider */}
-              <div className="h-5 w-[1px] bg-slate-200/80" />
+              <div className="h-5 w-[1px] bg-[#e5e5ea]" />
 
-              {/* Prev Button (Cloud Glass Style) */}
+              {/* Prev Button */}
               <button
                 type="button"
                 onClick={prevProject}
                 aria-label="Proyek sebelumnya"
-                className="w-9 h-9 rounded-xl bg-sky-50/80 hover:bg-[#0071e3] text-[#0071e3] hover:text-white border border-sky-100 hover:border-[#0071e3] active:scale-90 transition-all duration-200 flex items-center justify-center cursor-pointer group shadow-2xs"
+                className="w-8 h-8 rounded-xl bg-black/[0.03] hover:bg-black/[0.08] text-[#111111] border border-transparent active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer"
               >
-                <ChevronLeft className="w-4 h-4 group-hover:-translate-x-0.5 transition-transform" />
+                <ChevronLeft className="w-4 h-4" />
               </button>
 
-              {/* Next Button (Active Vibrant Sky Blue CTA) */}
+              {/* Next Button */}
               <button
                 type="button"
                 onClick={nextProject}
                 aria-label="Proyek selanjutnya"
-                className="w-9 h-9 rounded-xl bg-[#0071e3] hover:bg-[#0077ed] text-white border border-[#0071e3] active:scale-90 transition-all duration-200 flex items-center justify-center cursor-pointer group shadow-sm shadow-blue-500/25"
+                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#0071e3] text-white active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer shadow-xs"
               >
-                <ChevronRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+                <ChevronRight className="w-4 h-4" />
               </button>
             </div>
           </div>
@@ -201,7 +200,7 @@ export default function Projects() {
                       : "opacity-20 pointer-events-none"
                   }`}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
                     {/* Left: Large Prominent Visual Preview with Clean Frame (Draggable) */}
                     <div
                       className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#e5e5ea] bg-[#1c1c20] shadow-lg group/img flex flex-col cursor-grab active:cursor-grabbing select-none"
@@ -226,8 +225,8 @@ export default function Projects() {
                         </div>
                       </div>
 
-                      {/* Screenshot Frame (Full Visibility, No Cropping) */}
-                      <div className="relative aspect-16/9 w-full bg-[#0e0e12] overflow-hidden flex items-center justify-center p-0.5 sm:p-1.5">
+                      {/* Screenshot Frame (Uniform Dimensions & Consistent Ratio) */}
+                      <div className="relative aspect-16/9 w-full bg-[#111115] overflow-hidden">
                         <Image
                           src={project.image}
                           alt={project.title}
@@ -235,7 +234,7 @@ export default function Projects() {
                           priority={idx === 0}
                           sizes="(max-width: 1024px) 100vw, 850px"
                           draggable={false}
-                          className="object-contain transition-transform duration-500 group-hover/img:scale-[1.01] pointer-events-none select-none"
+                          className="object-cover object-top transition-transform duration-500 group-hover/img:scale-105 pointer-events-none select-none"
                         />
                       </div>
                     </div>

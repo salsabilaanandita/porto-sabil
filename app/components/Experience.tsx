@@ -10,37 +10,28 @@ export default function Experience() {
   const [selectedExperience, setSelectedExperience] = useState<ExperienceData | null>(null);
 
   return (
-    <section id="experience" className="relative py-28 max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#e5e5ea] overflow-hidden">
-      {/* Static Full-Page Background Typography Watermark (Awal di tengah-tengah, Berwarna & Jelas) */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 -z-10 pointer-events-none select-none flex flex-col items-center justify-center overflow-hidden">
-        <span className="text-[14vw] sm:text-[13vw] font-mono font-black tracking-tighter uppercase whitespace-nowrap leading-none text-center text-sky-600/[0.09]">
-          EXPERIENCE
-        </span>
-      </div>
-
+    <section id="experience" className="relative py-24 sm:py-32 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#e5e5ea]/80 overflow-hidden">
       {/* Section Header */}
       <ScrollReveal direction="up" delay={0}>
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-16 relative z-10">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14 relative z-10">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-4">
               <span className="text-xs font-mono font-bold text-[#0071e3] tracking-widest uppercase">
                 05
               </span>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#6e6e73]">
-                EXPERIENCE
+              <span className="text-xs font-mono uppercase tracking-widest text-[#86868b]">
+                PENGALAMAN
               </span>
               <div className="h-[1px] w-12 bg-[#e5e5ea]" />
             </div>
     
-            <div className="group inline-block cursor-pointer transition-transform duration-300 hover:-translate-y-2 active:scale-[0.99]">
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#111111] leading-[1.15]">
+            <div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] leading-[1.15]">
                 Pengalaman kerja &amp; industri profesional.
               </h2>
-              {/* Emerging Solid Underline */}
-              <div className="h-[2px] w-0 group-hover:w-full bg-[#0071e3] transition-all duration-500 rounded-full mt-3.5 opacity-0 group-hover:opacity-100" />
             </div>
           </div>
-          <p className="text-xs sm:text-sm text-[#6e6e73] max-w-xs font-mono hover:-translate-y-1 active:scale-[0.99] transition-transform duration-300 cursor-default">
+          <p className="text-xs sm:text-sm text-[#6e6e73] max-w-xs font-normal">
             Pengalaman nyata dalam pengembangan software dan kolaborasi tim.
           </p>
         </div>

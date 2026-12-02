@@ -31,31 +31,29 @@ export default function Gallery() {
   }, []);
 
   return (
-    <section id="gallery" className="py-28 max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#e5e5ea]">
-      <div className="max-w-4xl mb-12">
-        <div className="flex items-center gap-3 mb-6">
+    <section id="gallery" className="py-24 sm:py-32 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#e5e5ea]/80">
+      <div className="max-w-3xl mb-12">
+        <div className="flex items-center gap-3 mb-4">
           <span className="text-xs font-mono font-bold text-[#0071e3] tracking-widest uppercase">
             04
           </span>
-          <span className="text-xs font-mono uppercase tracking-widest text-[#6e6e73]">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#86868b]">
             DOKUMENTASI &amp; FOKUS
           </span>
           <div className="h-[1px] w-12 bg-[#e5e5ea]" />
         </div>
 
-        <div className="group inline-block cursor-pointer transition-transform duration-300 hover:-translate-y-2 active:scale-[0.99]">
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#111111] leading-[1.15]">
+        <div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] leading-[1.15]">
             Eksplorasi visual dalam rekayasa software &amp; pengembangan sistem.
           </h2>
-          {/* Emerging Solid Underline (Non-Gradient, Full Width) */}
-          <div className="h-[2px] w-0 group-hover:w-full bg-[#0071e3] transition-all duration-500 rounded-full mt-3.5 opacity-0 group-hover:opacity-100" />
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Sticky Visual Display (Large Image with Crossfade & 10px radius) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        {/* Sticky Visual Display (Large Image with Crossfade) */}
         <div className="lg:col-span-7 lg:sticky lg:top-24">
-          <div className="relative w-full aspect-16/10 rounded-[10px] overflow-hidden bg-[#e5e5ea] border border-[#e5e5ea]">
+          <div className="relative w-full aspect-16/10 rounded-2xl overflow-hidden bg-[#e5e5ea] border border-[#e5e5ea] shadow-md">
             {PORTFOLIO_DATA.gallery.map((item, idx) => (
               <div
                 key={item.id}

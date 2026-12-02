@@ -97,8 +97,8 @@ export default function Contact() {
         isTimeout
           ? "Koneksi terlalu lama. Coba lagi ya."
           : err instanceof Error
-          ? err.message
-          : "Terjadi kesalahan."
+            ? err.message
+            : "Terjadi kesalahan."
       );
       setStatus("error");
     } finally {
@@ -115,11 +115,9 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative py-32 max-w-[1560px] mx-auto px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#e5e5ea] overflow-hidden"
+      className="relative py-24 sm:py-32 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#e5e5ea]/80 overflow-hidden"
     >
-
-
-      {/* Floating Toast (gambar 3) */}
+      {/* Floating Toast */}
       {ALERT_STYLE === "toast" && status === "success" && (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 z-50 animate-fade-in">
           <div className="flex items-center gap-2.5 px-5 py-3 rounded-full bg-emerald-50 border border-emerald-200/60 shadow-lg text-sm font-mono font-medium text-emerald-700">
@@ -133,39 +131,28 @@ export default function Contact() {
 
       {/* Section Header */}
       <ScrollReveal direction="up" delay={0}>
-        <div className="flex items-center gap-3 mb-6 relative z-10">
+        <div className="flex items-center gap-3 mb-4 relative z-10">
           <span className="text-xs font-mono font-bold text-[#0071e3] tracking-widest uppercase">
             07
           </span>
-          <span className="text-xs font-mono uppercase tracking-widest text-[#6e6e73]">
+          <span className="text-xs font-mono uppercase tracking-widest text-[#86868b]">
             HUBUNGI SAYA
           </span>
           <div className="h-[1px] w-12 bg-[#e5e5ea]" />
         </div>
       </ScrollReveal>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start relative z-10">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start relative z-10">
         {/* Left: Contact Statement & Social Channels */}
         <div className="lg:col-span-5">
           <ScrollReveal direction="up" delay={100}>
-            <div className="group inline-block cursor-pointer transition-transform duration-300 hover:-translate-y-2 active:scale-[0.99] mb-6">
-              <h2 className="text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#111111] leading-[1.15]">
+            <div className="mb-6">
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] leading-[1.15]">
                 Mari membangun solusi{" "}
-                <span className="text-[#111111] underline decoration-[#0071e3] decoration-2 underline-offset-4">
-                  aplikasi
-                </span>
-                ,{" "}
-                <span className="text-[#6e6e73] font-normal italic">
-                  inovatif
-                </span>{" "}
-                &amp;{" "}
-                <span className="text-[#0071e3] font-semibold">
-                  terstruktur.
-                </span>
+                <span className="text-[#0071e3]">aplikasi inovatif</span> &amp; terstruktur.
               </h2>
-              <div className="h-[2px] w-0 group-hover:w-full bg-[#0071e3] transition-all duration-500 rounded-full mt-3.5 opacity-0 group-hover:opacity-100" />
             </div>
-            <p className="text-base sm:text-lg text-[#6e6e73] leading-relaxed mb-8 font-normal hover:-translate-y-1 active:scale-[0.99] transition-transform duration-300 cursor-default">
+            <p className="text-sm sm:text-base text-[#6e6e73] leading-relaxed mb-8 font-normal">
               Terbuka untuk konsultasi sistem, peluang kerja, atau kolaborasi
               profesional dalam pengembangan software.
             </p>
@@ -177,7 +164,6 @@ export default function Contact() {
               <div className="flex items-center justify-between gap-4">
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                     <span className="text-xs font-mono uppercase tracking-wider text-[#6e6e73]">
                       Email Langsung
                     </span>
@@ -259,7 +245,6 @@ export default function Contact() {
                   </p>
                 </div>
                 <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-200/60 text-[11px] font-mono font-medium text-emerald-700 shrink-0 self-start sm:self-auto">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping" />
                   <Clock className="w-3 h-3 text-emerald-600" />
                   <span>Respon &lt; 24 Jam</span>
                 </div>

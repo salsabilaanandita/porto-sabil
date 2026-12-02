@@ -10,14 +10,14 @@ export default function Footer() {
   };
 
   return (
-    <footer className="border-t border-[#e5e5ea] py-12 px-6 sm:px-10 lg:px-16 xl:px-20 max-w-[1560px] mx-auto">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#6e6e73]">
-        <div className="flex items-center gap-4">
+    <footer className="border-t border-[#e5e5ea]/80 pt-12 pb-28 sm:pb-14 px-6 sm:px-8 lg:px-12 max-w-6xl mx-auto">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs text-[#86868b]">
+        <div className="flex items-center gap-3">
           <span className="font-semibold text-[#111111]">{PORTFOLIO_DATA.personal.name}</span>
           <span>© {new Date().getFullYear()} · Hak cipta dilindungi.</span>
         </div>
 
-        <div className="flex items-center gap-6">
+        <div className="flex flex-wrap items-center justify-center gap-6">
           <a href="#home" className="hover:text-[#111111] transition-colors">
             Beranda
           </a>

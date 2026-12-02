@@ -109,12 +109,12 @@ export const PORTFOLIO_DATA = {
 
   stats: [
     {
-      value: 6,
+      value: 7,
       suffix: "",
       label: "Proyek",
     },
     {
-      value: 9,
+      value: 11,
       suffix: "+",
       label: "Sertifikat",
     },
@@ -256,6 +256,34 @@ export const PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "meja-panjang-catering",
+      title: "MEJA PANJANG — Jamuan Bersama & Portofolio Catering",
+      shortDesc:
+        "Platform pemesanan dan katalog interaktif layanan katering kenduri dan jamuan makan bersama.",
+      role: "Frontend Developer",
+      year: "2026",
+      category: "Catering & Hospitality",
+      description:
+        "Aplikasi web modern untuk layanan catering dan jamuan bersama (Meja Panjang). Menghadirkan katalog sajian nusantara, peracikan paket menu, reservasi jamuan kenduri di atas daun pisang, serta visualisasi tata susun meja interaktif.",
+      image: "/projects/meja-panjang.jpg",
+      tags: [
+        "Catering",
+        "Next.js",
+        "React.js",
+        "Tailwind CSS",
+        "Hospitality",
+      ],
+      stack: ["Next.js", "React.js", "Tailwind CSS"],
+      githubUrl: "https://github.com/salsabilaanandita/catering-food.git",
+      liveUrl: "https://catering-food-liart.vercel.app/",
+      featured: true,
+      highlights: [
+        "Desain responsif bertema jamuan makan nusantara dan tradisi kenduri",
+        "Fitur katalog hidangan, paket jamuan, dan sistem reservasi interaktif",
+        "Navigasi dinamis mencakup menu susun meja, jejak meja, dan dapur",
+      ],
+    },
+    {
       id: "coffe-next",
       title: "Kopi Rengkuh — Kafe & Roastery Jakarta",
       shortDesc:
@@ -322,7 +350,7 @@ export const PORTFOLIO_DATA = {
       year: "2026",
       category: "AI & Web Application",
       description:
-        "Aplikasi Chatbot AI interaktif cerdas yang dibangun menggunakan Express.js, Node.js, dan Google Gemini API (model Gemini 3.5 Flash). Memiliki fitur streaming response real-time menggunakan Server-Sent Events (SSE), dukungan multimodal upload berkas (PDF, gambar, audio), sistem riwayat multi-sesi percakapan, pencarian histori chat, serta antarmuka modern dengan dukungan tema gelap dan terang.",
+        "Aplikasi Chatbot AI interaktif yang dibangun menggunakan Express.js, Node.js, dan Google Gemini API. Dilengkapi fitur streaming respons real-time (SSE), pemrosesan berkas multimodal (PDF/gambar/audio), riwayat sesi chat, dan dukungan tema gelap/terang.",
       image: "/projects/chatbot.png",
       tags: [
         "Chatbot AI",
@@ -469,17 +497,17 @@ export const PORTFOLIO_DATA = {
       company: "PT. Mede Media Softika – PKL",
       location: "Bogor / Jakarta, Indonesia",
       period: "Jul 2025 – Jan 2026",
-      duration: "7 Bulan",
+      duration: "6 Bulan",
       badges: [
         "Quality Assurance",
         "Web Development",
         "Analisis Sistem",
       ],
       description:
-        "Menjalani Praktik Kerja Lapangan (PKL) selama 7 bulan di PT. Mede Media Softika pada divisi Quality Assurance (QA), Web Development, dan Analisis Sistem. Menjalankan ratusan skenario manual & functional testing pada aplikasi web multi-role, pencatatan log error, penyusunan dokumentasi hasil uji, analisis alur sistem & diagram, serta pemeliharaan backend web PHP CodeIgniter dan penyesuaian frontend.",
+        "Menjalani Praktik Kerja Lapangan (PKL) selama  di PT. Mede Media Softika pada divisi Quality Assurance (QA), Web Development, dan Analisis Sistem. Menjalankan ratusan skenario manual & functional testing pada aplikasi web multi-role, pencatatan log error, penyusunan dokumentasi hasil uji, analisis alur sistem & diagram, serta pemeliharaan backend web PHP CodeIgniter dan penyesuaian frontend.",
       details: {
         overview:
-          "Pengalaman industri selama 7 bulan PKL di PT. Mede Media Softika mencakup Quality Assurance (QA), pengembangan web, dan analisis sistem. Di bidang QA, fokus memegang pengujian manual dan fungsional dengan ratusan skenario uji, pencatatan error di Excel, serta pelaporan bug ke tim developer. Di bidang web development, berkontribusi dalam pemeliharaan web berbasis PHP CodeIgniter, perbaikan UI frontend, dan diagram alur sistem.",
+          "Pengalaman industri selama 6 bulan PKL di PT. Mede Media Softika mencakup Quality Assurance (QA), pengembangan web, dan analisis sistem. Di bidang QA, fokus memegang pengujian manual dan fungsional dengan ratusan skenario uji, pencatatan error di Excel, serta pelaporan bug ke tim developer. Di bidang web development, berkontribusi dalam pemeliharaan web berbasis PHP CodeIgniter, perbaikan UI frontend, dan diagram alur sistem.",
         pillars: [
           {
             title: "Quality Assurance (QA)",
@@ -586,6 +614,45 @@ export const PORTFOLIO_DATA = {
   certifications: [
     {
       id: "cert-1",
+      name: "IT - AI Agent for Programming",
+      issuer: "Hacktiv8 Indonesia & IBM SkillsBuild",
+      year: "27 Oktober 2026",
+      credentialId: "16014/H8/CSR/ISUE/V/2026",
+      description:
+        "Program IBM SkillsBuild University Education yang diselenggarakan oleh Hacktiv8 Indonesia: menyelesaikan pelatihan intensif 9 jam pembelajaran mengenai AI Agent untuk pemrograman, prompt engineering, otomasi coding, serta pengiriman proyek akhir (final project).",
+      skills: [
+        "AI Agent",
+        "IBM SkillsBuild",
+        "Prompt Engineering",
+        "Programming",
+        "Workflow Automation",
+      ],
+      image:
+        "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
+      pdfUrl: "/certificates/hacktiv8-ibm-ai-agent.pdf",
+      verifyUrl: "",
+    },
+    {
+      id: "cert-2",
+      name: "Coding Camp: Intro to Software Engineering",
+      issuer: "RevoU",
+      year: "30 Oktober 2026",
+      credentialId: "CCSE-261026-01-1-00038",
+      description:
+        "Sertifikasi kehadiran program kursus online intensif 1 minggu Coding Camp: Intro to Software Engineering yang diselenggarakan oleh RevoU, mempelajari dasar-dasar rekayasa perangkat lunak, arsitektur sistem, dan ekosistem industri teknologi modern.",
+      skills: [
+        "Software Engineering",
+        "Coding Camp",
+        "Web Development",
+        "Tech Fundamentals",
+      ],
+      image:
+        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
+      pdfUrl: "/certificates/revou-intro-software-engineering.pdf",
+      verifyUrl: "",
+    },
+    {
+      id: "cert-3",
       name: "Belajar Back-End Pemula dengan JavaScript",
       issuer: "Dicoding Indonesia & AWS",
       year: "15 Maret 2026",
@@ -607,7 +674,7 @@ export const PORTFOLIO_DATA = {
       verifyUrl: "https://dicoding.com/certificates/JLX1VDJWNZ72",
     },
     {
-      id: "cert-2",
+      id: "cert-4",
       name: "Belajar Membuat Aplikasi Web dengan React",
       issuer: "Dicoding Indonesia",
       year: "06 Maret 2026",
@@ -627,7 +694,7 @@ export const PORTFOLIO_DATA = {
       verifyUrl: "https://dicoding.com/certificates/L4PQ96752PO1",
     },
     {
-      id: "cert-3",
+      id: "cert-5",
       name: "Bootcamp dan Sertifikasi Secure Coding",
       issuer: "PT Sinergi Cakrawala Indonesia (SCI)",
       year: "Februari – April 2026",
