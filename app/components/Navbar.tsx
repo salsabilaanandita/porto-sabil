@@ -4,25 +4,23 @@ import React, { useState, useEffect } from "react";
 import {
   Home,
   User,
-  Code2,
-  FolderGit2,
-  Image as ImageIcon,
   Briefcase,
+  FolderGit2,
+  Code2,
   GraduationCap,
   Mail,
-  Download,
+  ArrowUpRight,
 } from "lucide-react";
 import { PORTFOLIO_DATA } from "../data/portfolio-data";
 
 const navItems = [
-  { label: "Beranda", href: "#home", icon: Home },
-  { label: "Tentang", href: "#about", icon: User },
-  { label: "Keahlian", href: "#skill", icon: Code2 },
-  { label: "Proyek", href: "#project", icon: FolderGit2 },
-  { label: "Dokumentasi", href: "#gallery", icon: ImageIcon },
-  { label: "Pengalaman", href: "#experience", icon: Briefcase },
-  { label: "Pendidikan", href: "#education", icon: GraduationCap },
-  { label: "Kontak", href: "#contact", icon: Mail },
+  { label: "Home", href: "#home", icon: Home },
+  { label: "About", href: "#about", icon: User },
+  { label: "Experience", href: "#experience", icon: Briefcase },
+  { label: "Projects", href: "#project", icon: FolderGit2 },
+  { label: "Skills", href: "#skill", icon: Code2 },
+  { label: "Education", href: "#education", icon: GraduationCap },
+  { label: "Contact", href: "#contact", icon: Mail },
 ];
 
 export default function Navbar() {
@@ -31,7 +29,7 @@ export default function Navbar() {
   useEffect(() => {
     const handleScroll = () => {
       const sectionIds = navItems.map((item) => item.href.substring(1));
-      const scrollPosition = window.scrollY + 200;
+      const scrollPosition = window.scrollY + 220;
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
         const el = document.getElementById(sectionIds[i]);
@@ -49,97 +47,72 @@ export default function Navbar() {
 
   return (
     <>
-      {/* ============================================================ */}
-      {/* DESKTOP NAVBAR: Floating Top Minimalist Icon Dock (md+)       */}
-      {/* ============================================================ */}
-      <header className="fixed top-5 inset-x-0 z-50 hidden md:flex justify-center px-4 pointer-events-none">
-        <div className="pointer-events-auto flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/85 backdrop-blur-2xl border border-black/[0.06] shadow-[0_8px_30px_rgba(0,0,0,0.06)] transition-all duration-300 hover:shadow-[0_12px_40px_rgba(0,0,0,0.09)]">
-          {/* Brand Name Badge */}
+      {/* Compact Minimalist Top Brand Bar */}
+      <header className="sticky top-0 z-40 w-full bg-[#F8F9FB]/90 backdrop-blur-md border-b border-[#E2E8F0]">
+        <div className="max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 h-16 flex items-center justify-between gap-4">
           <a
             href="#home"
-            className="flex items-center gap-2 pl-2 pr-3 py-1 rounded-full hover:bg-black/[0.04] transition-colors group cursor-pointer"
+            className="flex items-center gap-3 group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E1E5B] rounded-md"
           >
-            <span className="text-xs font-mono font-bold tracking-tight text-[#111111] group-hover:text-[#0071e3] transition-colors">
-              {PORTFOLIO_DATA.personal.name.split(" ")[0].toUpperCase()}
+            <span className="w-7 h-7 rounded-md bg-[#0E1E5B] text-white font-display font-bold text-xs flex items-center justify-center tracking-tight">
+              SA
             </span>
+            <div className="flex flex-col">
+              <span className="text-xs sm:text-sm font-semibold tracking-tight text-[#0F172A] group-hover:text-[#0E1E5B] transition-colors">
+                {PORTFOLIO_DATA.personal.name}
+              </span>
+              <span className="text-[11px] font-mono text-[#5C677D] hidden sm:block">
+                Junior Web Developer · Quality Assurance
+              </span>
+            </div>
           </a>
 
-          {/* Divider */}
-          <div className="h-4 w-[1px] bg-[#e5e5ea]" />
-
-          {/* Icon Navigation Items with Tooltip */}
-          <nav className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = activeSection === item.href.substring(1);
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  aria-label={item.label}
-                  className={`group relative w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-[#111111] text-white shadow-xs scale-105"
-                      : "text-[#6e6e73] hover:text-[#111111] hover:bg-black/[0.05]"
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5 transition-transform duration-200 group-hover:scale-110" />
-
-                  {/* Micro Tooltip on Hover */}
-                  <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none px-2 py-0.5 rounded-md bg-[#111111] text-white text-[10px] font-sans opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md z-30">
-                    {item.label}
-                  </span>
-                </a>
-              );
-            })}
-          </nav>
-
-          {/* Divider */}
-          <div className="h-4 w-[1px] bg-[#e5e5ea]" />
-
-          {/* Resume Download Action */}
-          <a
-            href={PORTFOLIO_DATA.personal.resumePdf || "/Salsabila%20Anandita%20Putri.pdf"}
-            download="Salsabila Anandita Putri.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Download Resume"
-            className="group relative w-8 h-8 rounded-full flex items-center justify-center text-[#6e6e73] hover:text-[#0071e3] hover:bg-sky-50 transition-all cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-y-0.5" />
-            <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 pointer-events-none px-2 py-0.5 rounded-md bg-[#111111] text-white text-[10px] font-sans opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md z-30">
-              Resume
-            </span>
-          </a>
+          <div className="flex items-center gap-3 sm:gap-5">
+            <a
+              href={PORTFOLIO_DATA.personal.resumePdf || "/Salsabila%20Anandita%20Putri.pdf"}
+              download="Salsabila Anandita Putri.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-[#5C677D] hover:text-[#0E1E5B] transition-colors"
+            >
+              <span>Resume</span>
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-[#0E1E5B] hover:bg-[#162C7A] text-white text-xs font-medium transition-colors"
+            >
+              <span>Contact Me</span>
+            </a>
+          </div>
         </div>
       </header>
 
-      {/* ============================================================ */}
-      {/* MOBILE NAVBAR: Floating Bottom Icon Dock (Mobile Only)        */}
-      {/* ============================================================ */}
+      {/* Signature Deep Navy Floating Bottom Navigation Dock (inspired by reference video) */}
       <nav
-        aria-label="Navigasi Bawah Mobile"
-        className="fixed bottom-4 inset-x-0 z-50 flex md:hidden justify-center px-4 pointer-events-none pb-[env(safe-area-inset-bottom)]"
+        aria-label="Primary section navigation"
+        className="fixed bottom-4 sm:bottom-6 inset-x-0 z-50 flex justify-center px-4 pointer-events-none pb-[env(safe-area-inset-bottom)]"
       >
-        <div className="pointer-events-auto flex items-center justify-between gap-1 px-3 py-2 rounded-full bg-white/90 backdrop-blur-2xl border border-black/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.12)] w-full max-w-sm">
+        <div className="pointer-events-auto flex items-center gap-1 sm:gap-1.5 px-2.5 py-2 rounded-2xl bg-[#0E1E5B] shadow-[0_12px_32px_rgba(14,30,91,0.28)] border border-white/10">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = activeSection === item.href.substring(1);
             return (
               <a
-                key={`mobile-${item.href}`}
+                key={item.href}
                 href={item.href}
                 aria-label={item.label}
-                className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 active:scale-90 cursor-pointer ${
+                aria-current={isActive ? "page" : undefined}
+                className={`group relative w-10 h-10 sm:w-10 sm:h-10 rounded-xl flex items-center justify-center transition-all duration-200 ${
                   isActive
-                    ? "bg-[#111111] text-white shadow-sm"
-                    : "text-[#6e6e73] hover:text-[#111111] hover:bg-black/[0.05]"
+                    ? "bg-white text-[#0E1E5B] shadow-xs"
+                    : "text-white/70 hover:text-white hover:bg-white/10"
                 }`}
               >
                 <Icon className="w-4 h-4" />
-                {isActive && (
-                  <span className="absolute -bottom-1 w-1 h-1 rounded-full bg-[#0071e3]" />
-                )}
+                <span className="hidden md:block absolute -top-9 left-1/2 -translate-x-1/2 pointer-events-none px-2.5 py-1 rounded-md bg-[#0F172A] text-white text-[11px] font-medium opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-md">
+                  {item.label}
+                </span>
               </a>
             );
           })}

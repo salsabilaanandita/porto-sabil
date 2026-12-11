@@ -109,7 +109,7 @@ export const PORTFOLIO_DATA = {
 
   stats: [
     {
-      value: 7,
+      value: 8,
       suffix: "",
       label: "Proyek",
     },
@@ -255,6 +255,33 @@ export const PORTFOLIO_DATA = {
 
 
   projects: [
+    {
+      id: "medora-app",
+      title: "MEDORA — Healthcare, Made More Human",
+      shortDesc:
+        "Platform layanan kesehatan digital untuk reservasi konsultasi dokter, jadwal telehealth, dan catatan klinis pasien.",
+      role: "Frontend Developer",
+      year: "2026",
+      category: "Healthcare Platform",
+      description:
+        "Aplikasi web layanan kesehatan (Connected Patient Platform) dengan alur reservasi konsultasi 4 langkah (Specialty, Doctor, Date & Time, Confirm), fitur Direct Appointment Booking, Live Care Preview, serta pengelolaan Clinical Vitals & SOAP Records.",
+      image: "/projects/medora.jpg",
+      tags: [
+        "Healthcare",
+        "Patient Portal",
+        "Appointment Booking",
+        "Telehealth",
+        "Web App",
+      ],
+      githubUrl: "https://github.com/salsabilaanandita/medora-app.git",
+      liveUrl: "https://medora-app-iota.vercel.app/",
+      featured: true,
+      highlights: [
+        "Alur reservasi konsultasi 4 langkah (Specialty, Doctor, Date & Time, Confirm)",
+        "Direktori dokter spesialis beserta ketersediaan jadwal dan pratinjau Live Care",
+        "Workflow terstruktur untuk Direct Appointment Booking serta Clinical Vitals & SOAP Records",
+      ],
+    },
     {
       id: "meja-panjang-catering",
       title: "MEJA PANJANG — Jamuan Bersama & Portofolio Catering",
@@ -495,7 +522,7 @@ export const PORTFOLIO_DATA = {
       id: "exp-1",
       role: "Software Development & QA Intern",
       company: "PT. Mede Media Softika – PKL",
-      location: "Bogor / Jakarta, Indonesia",
+      location: "Jakarta Selatan / Bogor, Indonesia",
       period: "Jul 2025 – Jan 2026",
       duration: "6 Bulan",
       badges: [
@@ -504,7 +531,7 @@ export const PORTFOLIO_DATA = {
         "Analisis Sistem",
       ],
       description:
-        "Menjalani Praktik Kerja Lapangan (PKL) selama  di PT. Mede Media Softika pada divisi Quality Assurance (QA), Web Development, dan Analisis Sistem. Menjalankan ratusan skenario manual & functional testing pada aplikasi web multi-role, pencatatan log error, penyusunan dokumentasi hasil uji, analisis alur sistem & diagram, serta pemeliharaan backend web PHP CodeIgniter dan penyesuaian frontend.",
+        "Menjalani Praktik Kerja Lapangan (PKL) selama 6 bulan di PT. Mede Media Softika pada divisi Quality Assurance (QA), Web Development, dan Analisis Sistem. Menjalankan ratusan skenario manual & functional testing pada aplikasi web multi-role, pencatatan log error, penyusunan dokumentasi hasil uji, analisis alur sistem & diagram, serta pemeliharaan backend web PHP CodeIgniter dan penyesuaian frontend.",
       details: {
         overview:
           "Pengalaman industri selama 6 bulan PKL di PT. Mede Media Softika mencakup Quality Assurance (QA), pengembangan web, dan analisis sistem. Di bidang QA, fokus memegang pengujian manual dan fungsional dengan ratusan skenario uji, pencatatan error di Excel, serta pelaporan bug ke tim developer. Di bidang web development, berkontribusi dalam pemeliharaan web berbasis PHP CodeIgniter, perbaikan UI frontend, dan diagram alur sistem.",

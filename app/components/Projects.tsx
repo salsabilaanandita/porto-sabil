@@ -1,322 +1,176 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
+import { ExternalLink, ArrowUpRight } from "lucide-react";
 import { GithubIcon } from "./Icons";
 import ScrollReveal from "./ScrollReveal";
 import { PORTFOLIO_DATA } from "../data/portfolio-data";
 
+type FilterType = "all" | "fullstack" | "frontend";
+
 export default function Projects() {
-  const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
-  const [touchStart, setTouchStart] = useState<number | null>(null);
-  const [touchEnd, setTouchEnd] = useState<number | null>(null);
-  const [mouseStartX, setMouseStartX] = useState<number | null>(null);
-  const [isDragging, setIsDragging] = useState<boolean>(false);
+  const [filter, setFilter] = useState<FilterType>("all");
 
-  const projects = PORTFOLIO_DATA.projects;
-  const numProjects = projects.length;
+  const filteredProjects = PORTFOLIO_DATA.projects.filter((p) => {
+    if (filter === "all") return true;
+    const isFrontend = p.role.toLowerCase().includes("frontend");
+    return filter === "frontend" ? isFrontend : !isFrontend;
+  });
 
-  const prevProject = () => {
-    setActiveProjectIndex((prev) => (prev > 0 ? prev - 1 : numProjects - 1));
-  };
-
-  const nextProject = () => {
-    setActiveProjectIndex((prev) => (prev < numProjects - 1 ? prev + 1 : 0));
-  };
-
-  // Touch Swipe for mobile/trackpad
-  const minSwipeDistance = 45;
-
-  const onTouchStart = (e: React.TouchEvent) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const onTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe) {
-      nextProject();
-    } else if (isRightSwipe) {
-      prevProject();
-    }
-  };
-
-  // Desktop Mouse Drag / Flick
-  const onMouseDown = (e: React.MouseEvent) => {
-    if (e.button !== 0) return;
-    const target = e.target as HTMLElement;
-    if (target.closest("a") || target.closest("button")) return;
-    setMouseStartX(e.clientX);
-    setIsDragging(false);
-  };
-
-  const onMouseMove = (e: React.MouseEvent) => {
-    if (mouseStartX === null) return;
-    if (Math.abs(e.clientX - mouseStartX) > 8) {
-      setIsDragging(true);
-    }
-  };
-
-  const onMouseUp = (e: React.MouseEvent) => {
-    if (mouseStartX !== null) {
-      const distance = mouseStartX - e.clientX;
-      if (Math.abs(distance) > 50) {
-        if (distance > 0) {
-          nextProject();
-        } else {
-          prevProject();
-        }
-      }
-    }
-    setMouseStartX(null);
-    setIsDragging(false);
-  };
-
-  const onMouseLeave = () => {
-    setMouseStartX(null);
-    setIsDragging(false);
-  };
-
-  // Keyboard navigation when section is in viewport
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      const el = document.getElementById("project");
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const inView = rect.top < window.innerHeight * 0.8 && rect.bottom > window.innerHeight * 0.2;
-      if (!inView) return;
-
-      if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        setActiveProjectIndex((prev) => (prev > 0 ? prev - 1 : numProjects - 1));
-      } else if (e.key === "ArrowRight") {
-        e.preventDefault();
-        setActiveProjectIndex((prev) => (prev < numProjects - 1 ? prev + 1 : 0));
-      }
-    };
-
-    window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [numProjects]);
+  const filterButtons: { id: FilterType; label: string }[] = [
+    { id: "all", label: `Semua (${PORTFOLIO_DATA.projects.length})` },
+    { id: "fullstack", label: "Full-Stack & API" },
+    { id: "frontend", label: "Frontend" },
+  ];
 
   return (
     <section
       id="project"
-      className="relative py-24 sm:py-32 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#e5e5ea]/80 overflow-hidden"
+      className="py-20 sm:py-28 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#E2E8F0]"
     >
-      {/* Section Header with Integrated Slide Controls */}
-      <ScrollReveal direction="up" delay={0}>
-        <div className="mb-10 sm:mb-14 relative z-10 flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-          <div>
-            <div className="flex items-center gap-3 mb-4">
-              <span className="text-xs font-mono font-bold text-[#0071e3] tracking-widest uppercase">
-                03
-              </span>
-              <span className="text-xs font-mono uppercase tracking-widest text-[#86868b]">
-                PROYEK PILIHAN
-              </span>
-              <div className="h-[1px] w-12 bg-[#e5e5ea]" />
-            </div>
+      {/* Section Header & Filter */}
+      <ScrollReveal direction="up">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] leading-[1.15] max-w-2xl">
+            Proyek pilihan dalam{" "}
+            <span className="text-[#0E1E5B]">web engineering</span> &amp;{" "}
+            <span className="text-[#4D7D82]">full-stack architecture</span>.
+          </h2>
 
-            <div>
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#111111] leading-[1.15] max-w-2xl">
-                Kumpulan proyek aplikasi web, API &amp; sistem yang telah dibangun.
-              </h2>
-            </div>
-          </div>
-
-          {/* Navigation Controller in Header */}
-          <div className="flex items-center gap-3 shrink-0 self-start md:self-end">
-            <div className="inline-flex items-center gap-1.5 p-1.5 rounded-2xl bg-white/90 backdrop-blur-md border border-[#e5e5ea] shadow-xs select-none">
-              {/* Project Counter */}
-              <div className="flex items-center gap-2 px-3 py-1 font-mono text-xs">
-                <span className="w-2 h-2 rounded-full bg-[#0071e3]" />
-                <span className="font-bold text-[#111111] text-sm">0{activeProjectIndex + 1}</span>
-                <span className="text-slate-300 font-normal">/</span>
-                <span className="text-[#86868b] font-medium text-xs">0{numProjects}</span>
-              </div>
-
-              {/* Subtle Glass Divider */}
-              <div className="h-5 w-[1px] bg-[#e5e5ea]" />
-
-              {/* Prev Button */}
-              <button
-                type="button"
-                onClick={prevProject}
-                aria-label="Proyek sebelumnya"
-                className="w-8 h-8 rounded-xl bg-black/[0.03] hover:bg-black/[0.08] text-[#111111] border border-transparent active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer"
-              >
-                <ChevronLeft className="w-4 h-4" />
-              </button>
-
-              {/* Next Button */}
-              <button
-                type="button"
-                onClick={nextProject}
-                aria-label="Proyek selanjutnya"
-                className="w-8 h-8 rounded-xl bg-[#111111] hover:bg-[#0071e3] text-white active:scale-95 transition-all duration-200 flex items-center justify-center cursor-pointer shadow-xs"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </ScrollReveal>
-
-      {/* Slide Container (Clean Layout with Touch Swipe & Drag on Image) */}
-      <div
-        className="relative z-10 w-full mx-auto"
-        onTouchStart={onTouchStart}
-        onTouchMove={onTouchMove}
-        onTouchEnd={onTouchEnd}
-      >
-        {/* Sliding Viewport */}
-        <div className="overflow-hidden w-full">
-          <div
-            className="flex transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] w-full"
-            style={{
-              transform: `translateX(-${activeProjectIndex * 100}%)`,
-            }}
-          >
-            {projects.map((project, idx) => {
-              const projectNumber = `0${idx + 1}`;
-              const isActive = activeProjectIndex === idx;
-
+          {/* Minimalist Filter Switcher */}
+          <div className="inline-flex items-center gap-1 p-1 rounded-lg bg-[#EFF2F6] border border-[#E2E8F0] self-start md:self-end shrink-0">
+            {filterButtons.map((btn) => {
+              const active = filter === btn.id;
               return (
-                <div
-                  key={project.id}
-                  className={`w-full shrink-0 py-2 sm:py-4 px-0 transition-opacity duration-500 ${
-                    isActive
-                      ? "opacity-100"
-                      : "opacity-20 pointer-events-none"
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => setFilter(btn.id)}
+                  className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                    active
+                      ? "bg-[#0E1E5B] text-white shadow-2xs"
+                      : "text-[#5C677D] hover:text-[#0F172A]"
                   }`}
                 >
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
-                    {/* Left: Large Prominent Visual Preview with Clean Frame (Draggable) */}
-                    <div
-                      className="lg:col-span-7 rounded-2xl overflow-hidden border border-[#e5e5ea] bg-[#1c1c20] shadow-lg group/img flex flex-col cursor-grab active:cursor-grabbing select-none"
-                      onMouseDown={onMouseDown}
-                      onMouseMove={onMouseMove}
-                      onMouseUp={onMouseUp}
-                      onMouseLeave={onMouseLeave}
-                    >
-                      {/* Mock Browser Top Header */}
-                      <div className="flex items-center justify-between px-4 py-2.5 bg-[#25252a] border-b border-white/5 select-none shrink-0">
-                        <div className="flex items-center gap-1.5">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-                        </div>
-                        <div className="flex items-center gap-1.5 px-3 py-0.5 rounded-md bg-black/40 text-[10px] font-mono text-zinc-400 max-w-[220px] sm:max-w-[300px] truncate border border-white/5">
-                          <span className="text-[#0071e3]">https://</span>
-                          <span className="truncate">{project.id}.app/preview</span>
-                        </div>
-                        <div className="font-mono text-[10px] font-bold text-zinc-400">
-                          {projectNumber} / 0{numProjects}
-                        </div>
-                      </div>
-
-                      {/* Screenshot Frame (Uniform Dimensions & Consistent Ratio) */}
-                      <div className="relative aspect-16/9 w-full bg-[#111115] overflow-hidden">
-                        <Image
-                          src={project.image}
-                          alt={project.title}
-                          fill
-                          priority={idx === 0}
-                          sizes="(max-width: 1024px) 100vw, 850px"
-                          draggable={false}
-                          className="object-cover object-top transition-transform duration-500 group-hover/img:scale-105 pointer-events-none select-none"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Right: Spacious Detailed Information & Action Buttons */}
-                    <div className="lg:col-span-5 flex flex-col justify-between py-2">
-                      <div>
-                        {/* Category & Metadata */}
-                        <div className="flex items-center justify-between gap-4 mb-3">
-                          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#0071e3] px-3 py-1 rounded-md bg-[#0071e3]/10">
-                            + {project.category}
-                          </span>
-                          <span className="text-xs font-mono text-[#6e6e73]">
-                            {project.year} · {project.role}
-                          </span>
-                        </div>
-
-                        {/* Project Title */}
-                        <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#111111] mb-3 leading-tight">
-                          {project.title}
-                        </h3>
-
-                        {/* Project Description */}
-                        <p className="text-xs sm:text-sm lg:text-base text-[#6e6e73] leading-relaxed mb-6 font-normal">
-                          {project.description}
-                        </p>
-
-                        {/* Technology Stack Tags */}
-                        <div className="flex flex-wrap gap-2 mb-6">
-                          {project.tags.map((tag) => (
-                            <span
-                              key={tag}
-                              className="text-xs font-mono font-medium px-3 py-1 rounded-lg bg-black/[0.04] text-[#111111] border border-black/[0.03]"
-                            >
-                              {tag}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      {/* Action Links */}
-                      <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-4 border-t border-[#e5e5ea]">
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#111111] text-white hover:bg-[#0071e3] text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-sm"
-                          >
-                            <span>Kunjungi Demo</span>
-                            <ExternalLink className="w-4 h-4" />
-                          </a>
-                        )}
-                        {project.additionalLinks?.map((link) => (
-                          <a
-                            key={link.url}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#e5e5ea] bg-white text-[#111111] hover:border-[#0071e3] hover:text-[#0071e3] text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-2xs"
-                          >
-                            <GithubIcon className="w-4 h-4" />
-                            <span>{link.label}</span>
-                          </a>
-                        ))}
-                        <a
-                          href={project.githubUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-[#e5e5ea] bg-white text-[#111111] hover:border-[#0071e3] hover:text-[#0071e3] text-xs sm:text-sm font-semibold transition-all duration-200 hover:-translate-y-0.5 active:scale-95 shadow-2xs"
-                        >
-                          <GithubIcon className="w-4 h-4" />
-                          <span>Source Code</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                  {btn.label}
+                </button>
               );
             })}
           </div>
         </div>
+      </ScrollReveal>
+
+      {/* Asymmetrical Case-Study Grid */}
+      <div className="space-y-16 sm:space-y-24">
+        {filteredProjects.map((project, idx) => {
+          const num = idx + 1 < 10 ? `0${idx + 1}` : `${idx + 1}`;
+          const isReversed = idx % 2 === 1;
+
+          return (
+            <ScrollReveal key={project.id} direction="up" delay={60}>
+              <article className="group grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center pt-10 border-t border-[#E2E8F0]">
+                {/* Image Preview (Alternating 7/5 Composition) */}
+                <div
+                  className={`lg:col-span-7 ${
+                    isReversed ? "lg:order-2" : "lg:order-1"
+                  }`}
+                >
+                  <a
+                    href={project.liveUrl || project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="block relative aspect-16/10 w-full rounded-xl overflow-hidden bg-[#E2E8F0] border border-[#E2E8F0] group/img focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0E1E5B]"
+                  >
+                    <Image
+                      src={project.image}
+                      alt={project.title}
+                      fill
+                      priority={idx === 0}
+                      sizes="(max-width: 1024px) 100vw, 680px"
+                      className="object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/img:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-[#0E1E5B]/0 group-hover/img:bg-[#0E1E5B]/10 transition-colors duration-300" />
+                    <span className="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-white/95 text-[#0E1E5B] flex items-center justify-center opacity-0 translate-y-1 group-hover/img:opacity-100 group-hover/img:translate-y-0 transition-all duration-300 shadow-sm">
+                      <ArrowUpRight className="w-4 h-4" />
+                    </span>
+                  </a>
+                </div>
+
+                {/* Editorial Details */}
+                <div
+                  className={`lg:col-span-5 flex flex-col justify-between ${
+                    isReversed ? "lg:order-1" : "lg:order-2"
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-3 mb-3">
+                      <span className="text-xs font-mono font-semibold text-[#4D7D82] uppercase tracking-wider">
+                        {num} · {project.category}
+                      </span>
+                      <span className="text-xs font-mono text-[#5C677D]">
+                        {project.year} · {project.role}
+                      </span>
+                    </div>
+
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] leading-tight mb-3 group-hover:text-[#0E1E5B] transition-colors">
+                      {project.title}
+                    </h3>
+
+                    <p className="text-sm text-[#5C677D] leading-relaxed mb-5">
+                      {project.description}
+                    </p>
+
+                    {/* Concise Highlights for Lead Project */}
+                    {idx === 0 && project.highlights && project.highlights.length > 0 && (
+                      <ul className="space-y-1.5 mb-5 pl-4 border-l border-[#0E1E5B]/25 text-xs text-[#334155]">
+                        {project.highlights.slice(0, 3).map((hl, hIdx) => (
+                          <li key={hIdx}>{hl}</li>
+                        ))}
+                      </ul>
+                    )}
+
+                    {/* Tech Labels */}
+                    <div className="flex flex-wrap gap-1.5 mb-6">
+                      {(project.stack || project.tags).map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-[11px] font-mono px-2.5 py-1 rounded bg-[#EFF2F6] text-[#0F172A]"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Links */}
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#E2E8F0]">
+                    {project.liveUrl && (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#0E1E5B] hover:bg-[#162C7A] text-white text-xs font-semibold transition-colors"
+                      >
+                        <span>Live Demo</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-lg border border-[#CBD5E1] bg-white hover:border-[#0E1E5B] text-[#0F172A] hover:text-[#0E1E5B] text-xs font-semibold transition-colors"
+                    >
+                      <GithubIcon className="w-3.5 h-3.5" />
+                      <span>GitHub</span>
+                    </a>
+                  </div>
+                </div>
+              </article>
+            </ScrollReveal>
+          );
+        })}
       </div>
     </section>
   );

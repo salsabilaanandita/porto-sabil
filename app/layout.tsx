@@ -20,19 +20,18 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Salsabila Anandita Putri — Junior Web Developer",
+  title: "Salsabila Anandita Putri — Junior Web Developer · Quality Assurance",
   description:
-    "Junior Web Developer yang berfokus pada pengembangan backend, REST API, database, dan aplikasi web.",
+    "Portofolio Salsabila Anandita Putri — Fresh Graduate SMK Wikrama Bogor (PPLG) dengan pengalaman web development, REST API, analisis sistem, dan Quality Assurance.",
   keywords: [
     "Salsabila Anandita Putri",
-    "Web Developer",
+    "Junior Web Developer",
+    "Quality Assurance",
     "PHP",
     "CodeIgniter",
     "Laravel",
     "Next.js",
     "React",
-    "Quality Assurance",
-    "QA Testing",
     "PostgreSQL",
     "MySQL",
     "REST API",
@@ -44,9 +43,9 @@ export const metadata: Metadata = {
     apple: "/logo.png?v=2",
   },
   openGraph: {
-    title: "Salsabila Anandita Putri — Junior Web Developer",
+    title: "Salsabila Anandita Putri — Junior Web Developer · Quality Assurance",
     description:
-      "Junior Web Developer yang berfokus pada pengembangan backend, REST API, database, dan aplikasi web.",
+      "Portofolio Salsabila Anandita Putri — Web Development, Software Testing (QA), System Analysis, dan Database Management.",
     type: "website",
   },
 };
@@ -59,9 +58,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${geistMono.variable} scroll-smooth antialiased selection:bg-[#0071e3]/20 selection:text-[#0071e3] font-sans`}
+      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${geistMono.variable} scroll-smooth antialiased selection:bg-[#0E1E5B]/15 selection:text-[#0E1E5B] font-sans`}
     >
-      <body className="min-h-screen bg-[#f4f9fd] text-[#111111] flex flex-col font-sans">
+      <body className="min-h-screen bg-[#F8F9FB] text-[#0F172A] flex flex-col font-sans">
         {children}
       </body>
     </html>

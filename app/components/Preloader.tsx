@@ -9,20 +9,24 @@ export default function Preloader() {
   const [shouldRender, setShouldRender] = useState(true);
 
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const t = setTimeout(() => setShouldRender(false), 0);
+      return () => clearTimeout(t);
+    }
+
     const interval = setInterval(() => {
       setProgress((prev) => {
         if (prev >= 100) {
           clearInterval(interval);
           setTimeout(() => {
             setIsLoaded(true);
-            setTimeout(() => setShouldRender(false), 800);
-          }, 300);
+            setTimeout(() => setShouldRender(false), 650);
+          }, 180);
           return 100;
         }
-        const diff = Math.floor(Math.random() * 20) + 10;
-        return Math.min(prev + diff, 100);
+        return Math.min(prev + 18, 100);
       });
-    }, 120);
+    }, 55);
 
     return () => clearInterval(interval);
   }, []);
@@ -31,28 +35,32 @@ export default function Preloader() {
 
   return (
     <div
-      className={`fixed inset-0 z-[100] bg-[#fafafa] flex flex-col items-center justify-center transition-all duration-700 ease-in-out ${
-        isLoaded ? "opacity-0 pointer-events-none -translate-y-4" : "opacity-100"
+      className={`fixed inset-0 z-[100] bg-[#0E1E5B] flex flex-col items-center justify-center px-6 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
+        isLoaded ? "-translate-y-full pointer-events-none" : "translate-y-0"
       }`}
     >
-      <div className="w-64 max-w-[80vw] flex flex-col items-center">
-        {/* Minimalist Logo / Initial */}
-        <div className="text-xs font-mono uppercase tracking-widest text-[#6e6e73] mb-6 animate-pulse">
-          {PORTFOLIO_DATA.personal.name} · Portfolio
+      <div className="max-w-4xl w-full flex flex-col items-center text-center">
+        <span className="text-[11px] font-mono uppercase tracking-[0.25em] text-white/60 mb-4">
+          {PORTFOLIO_DATA.personal.title}
+        </span>
+
+        {/* Split Editorial Curtain Typography inspired by reference video */}
+        <div className="font-display font-bold uppercase tracking-tight leading-none text-4xl sm:text-6xl lg:text-7xl select-none mb-8">
+          <span className="text-[#699DA3] block sm:inline">SALSABILA </span>
+          <span className="text-white block sm:inline">ANANDITA</span>
         </div>
 
-        {/* Loading Progress Line */}
-        <div className="w-full h-[2px] bg-[#e5e5ea] rounded-full overflow-hidden relative mb-3">
+        {/* Hairline Progress Bar */}
+        <div className="w-56 max-w-[70vw] h-[2px] bg-white/15 overflow-hidden rounded-full mb-3">
           <div
-            className="h-full bg-[#111111] transition-all duration-200 ease-out rounded-full"
+            className="h-full bg-white transition-all duration-150 ease-out"
             style={{ width: `${progress}%` }}
           />
         </div>
 
-        {/* Percentage text */}
-        <div className="text-[11px] font-mono text-[#6e6e73]">
+        <span className="text-[11px] font-mono text-white/50 tabular-nums">
           {progress}%
-        </div>
+        </span>
       </div>
     </div>
   );
