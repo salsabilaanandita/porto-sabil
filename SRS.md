@@ -20,7 +20,7 @@
 | ID | Requirement |
 |---|---|
 | NFR-01 | Performa: First Contentful Paint < 2 detik pada koneksi 4G normal |
-| NFR-02 | Tidak menggunakan framework berat jika tidak perlu (hindari over-engineering) — HTML/CSS/JS vanilla atau lib ringan cukup untuk static portfolio |
+| NFR-02 | Tidak menggunakan framework berat jika tidak perlu (hindari over-ing) — HTML/CSS/JS vanilla atau lib ringan cukup untuk static portfolio |
 | NFR-03 | Animasi tidak menyebabkan layout shift (gunakan `transform`/`opacity`, hindari animasi yang mengubah `width`/`height` langsung) |
 | NFR-04 | Aksesibilitas dasar: kontras teks cukup (WCAG AA), semua gambar punya `alt`, navigasi bisa pakai keyboard |
 | NFR-05 | Kode terstruktur & mudah di-maintain: pisah section jadi komponen/blok jelas, bukan 1 file panjang tanpa struktur |

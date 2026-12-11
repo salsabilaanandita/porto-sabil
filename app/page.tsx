@@ -8,24 +8,26 @@ import Skills from "./components/Skills";
 import Education from "./components/Education";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
-import AnimatedBackground from "./components/AnimatedBackground";
+import CustomCursor from "./components/CustomCursor";
+import PortfolioMotion from "./components/PortfolioMotion";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-transparent text-[#0F172A] relative">
-      <AnimatedBackground />
+    <div className="min-h-screen">
+      <PortfolioMotion />
       <Preloader />
       <Navbar />
       <main>
         <Hero />
         <About />
-        <Experience />
-        <Projects />
         <Skills />
+        <Projects />
+        <Experience />
         <Education />
         <Contact />
       </main>
       <Footer />
+      <CustomCursor />
     </div>
   );
 }

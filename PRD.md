@@ -39,5 +39,5 @@ Website portofolio personal bergaya minimalis, bersih, dan terasa "mahal" sepert
 | Risiko | Mitigasi |
 |---|---|
 | AI generate desain generik ("AI slop") | Gunakan referensi visual eksplisit di prompt, minta iterasi, review tiap section |
-| Over-engineering (animasi/lib berlebihan) | Batasi ke 1 library animasi ringan, hindari framework besar kalau tidak perlu |
+| Over-ing (animasi/lib berlebihan) | Batasi ke 1 library animasi ringan, hindari framework besar kalau tidak perlu |
 | AI salah paham struktur konten | Gunakan SRS + SESSION.md sebagai acuan tetap tiap sesi kerja dengan AI |

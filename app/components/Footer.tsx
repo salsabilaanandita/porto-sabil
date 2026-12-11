@@ -10,7 +10,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#0B1747] text-white/70 border-t border-white/10 pt-10 pb-28 px-6 sm:px-8 lg:px-12">
+    <footer className="portfolio-footer">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 text-xs">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
           <span className="font-semibold text-white">{PORTFOLIO_DATA.personal.name}</span>
@@ -33,7 +33,7 @@ export default function Footer() {
             download="Salsabila Anandita Putri.pdf"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-white hover:text-[#8BB4B9] font-medium transition-colors"
+            className="text-white hover:text-[#C7EF69] font-medium transition-colors"
           >
             Resume (PDF)
           </a>

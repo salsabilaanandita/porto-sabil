@@ -1,6 +1,11 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { portfolioEase } from "./motion-ease";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface ScrollRevealProps {
   children: React.ReactNode;
@@ -15,50 +20,56 @@ export default function ScrollReveal({
   delay = 0,
   direction = "up",
 }: ScrollRevealProps) {
-  const [isVisible, setIsVisible] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      const t = setTimeout(() => setIsVisible(true), 0);
-      return () => clearTimeout(t);
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const offset = {
+      up: { x: 0, y: 22 },
+      down: { x: 0, y: -22 },
+      left: { x: 22, y: 0 },
+      right: { x: -22, y: 0 },
+      none: { x: 0, y: 0 },
+    }[direction];
+    if (reducedMotion) {
+      offset.x = 0;
+      offset.y = 0;
     }
 
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.unobserve(entry.target);
+    const context = gsap.context(() => {
+      const revealItems = ref.current?.querySelectorAll("[data-reveal-item]");
+      const targets = revealItems?.length ? revealItems : ref.current;
+
+      if (!targets) return;
+
+      gsap.fromTo(
+        targets,
+        { x: offset.x, y: offset.y, opacity: 0 },
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          duration: reducedMotion ? 0.24 : 0.72,
+          delay: delay / 1000,
+          stagger: revealItems?.length ? 0.1 : 0,
+          ease: portfolioEase,
+          scrollTrigger: {
+            trigger: ref.current,
+            start: "top 88%",
+            once: true,
+          },
         }
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
-    );
+      );
+    }, ref);
 
-    const currentRef = ref.current;
-    if (currentRef) observer.observe(currentRef);
-    return () => {
-      if (currentRef) observer.unobserve(currentRef);
-    };
-  }, []);
-
-  const hiddenTransform = {
-    up: "translate-y-6 opacity-0",
-    down: "-translate-y-6 opacity-0",
-    left: "translate-x-6 opacity-0",
-    right: "-translate-x-6 opacity-0",
-    none: "opacity-0",
-  }[direction];
+    return () => context.revert();
+  }, [delay, direction]);
 
   return (
-    <div
-      ref={ref}
-      style={{
-        transitionDuration: "650ms",
-        transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
-        transitionDelay: `${delay}ms`,
-      }}
-      className={`transition-all ${isVisible ? "translate-x-0 translate-y-0 opacity-100" : hiddenTransform} ${className}`}
-    >
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

@@ -88,12 +88,12 @@ export const PORTFOLIO_DATA = {
     ],
 
     tagline:
-      "Fresh graduate SMK Wikrama Bogor jurusan PPLG dengan pengalaman PKL di Quality Assurance, analisis sistem, & web development. Siap berkontribusi sebagai QA Engineer atau Web Developer.",
+      "Saya lulusan PPLG SMK Wikrama Bogor. Selama enam bulan PKL, saya menguji alur aplikasi, mencatat 30+ bug, dan ikut memelihara web dengan PHP serta CodeIgniter.",
 
     aboutShort: [
-      "Fresh graduate SMK Wikrama Bogor jurusan Pengembangan Perangkat Lunak dan Gim dengan pengalaman PKL di bidang Quality Assurance, analisis sistem, dan pengembangan web.",
-      "Terbiasa melakukan manual dan functional testing, pelaporan bug, serta dokumentasi pengujian, dan mampu membangun aplikasi full-stack menggunakan Next.js, Golang, Laravel, dan PostgreSQL.",
-      "Tertarik berkontribusi sebagai QA Engineer atau Web Developer yang menjaga kualitas aplikasi melalui pengujian yang sistematis.",
+      "Saya lulusan PPLG SMK Wikrama Bogor yang menikmati dua sisi proses: merancang antarmuka web dan memastikan alurnya bekerja sesuai harapan.",
+      "Selama enam bulan PKL di PT. Mede Media Softika, saya menyusun dan menjalankan ratusan skenario uji, mendokumentasikan temuan, serta membantu pemeliharaan aplikasi PHP dan CodeIgniter.",
+      "Sekarang saya ingin berkontribusi sebagai Manual QA Tester  atau Web Developer—membawa kebiasaan menguji detail sejak awal ke setiap fitur yang saya kerjakan.",
     ],
 
     phone: "+62 897 9099 974",
@@ -138,7 +138,7 @@ export const PORTFOLIO_DATA = {
       delayClass: "animate-float-1",
     },
     {
-      name: "QA Testing",
+      name: "Manual QA Tester Testing",
       top: "12%",
       right: "-8%",
       delayClass: "animate-float-2",
@@ -198,7 +198,7 @@ export const PORTFOLIO_DATA = {
 
   skills: [
     {
-      category: "Quality Assurance (QA)",
+      category: "Quality Assurance (Manual QA Tester)",
       items: [
         "Manual Testing",
         "Test Scenarios",
@@ -493,7 +493,7 @@ export const PORTFOLIO_DATA = {
   gallery: [
     {
       id: "gal-1",
-      title: "Quality Assurance (QA) & Manual Testing",
+      title: "Quality Assurance (Manual QA Tester) & Manual Testing",
       subtitle:
         "Pengujian fungsional sistem strategis (SIGAP, OJK, Bank Indonesia) dengan skenario uji mandiri & pelaporan 30+ bug ke developer.",
       image:
@@ -518,114 +518,20 @@ export const PORTFOLIO_DATA = {
   ],
 
   experiences: [
-    {
-      id: "exp-1",
-      role: "Software Development & QA Intern",
-      company: "PT. Mede Media Softika – PKL",
-      location: "Jakarta Selatan / Bogor, Indonesia",
-      period: "Jul 2025 – Jan 2026",
-      duration: "6 Bulan",
-      badges: [
-        "Quality Assurance",
-        "Web Development",
-        "Analisis Sistem",
-      ],
-      description:
-        "Menjalani Praktik Kerja Lapangan (PKL) selama 6 bulan di PT. Mede Media Softika pada divisi Quality Assurance (QA), Web Development, dan Analisis Sistem. Menjalankan ratusan skenario manual & functional testing pada aplikasi web multi-role, pencatatan log error, penyusunan dokumentasi hasil uji, analisis alur sistem & diagram, serta pemeliharaan backend web PHP CodeIgniter dan penyesuaian frontend.",
-      details: {
-        overview:
-          "Pengalaman industri selama 6 bulan PKL di PT. Mede Media Softika mencakup Quality Assurance (QA), pengembangan web, dan analisis sistem. Di bidang QA, fokus memegang pengujian manual dan fungsional dengan ratusan skenario uji, pencatatan error di Excel, serta pelaporan bug ke tim developer. Di bidang web development, berkontribusi dalam pemeliharaan web berbasis PHP CodeIgniter, perbaikan UI frontend, dan diagram alur sistem.",
-        pillars: [
-          {
-            title: "Quality Assurance (QA)",
-            tag: "Manual & Functional Testing",
-            description:
-              "Pengujian manual dan fungsional berbasis ratusan dokumen skenario pengujian untuk aplikasi web multi-role.",
-            points: [
-              "Menjalankan manual dan functional testing dengan ratusan skenario pengujian pada aplikasi web multi-role.",
-              "Menguji berbagai fitur, menu, halaman, dan hak akses tiap role pengguna secara komprehensif.",
-              "Mengidentifikasi dan mencatat bug ke Excel Log Error beserta bukti screenshot untuk tim developer.",
-              "Menyusun dokumentasi hasil pengujian di Microsoft Word berisi hasil tes per skenario dan tabel bukti pendukung.",
-            ],
-          },
-          {
-            title: "Web Development",
-            tag: "PHP, CodeIgniter & Frontend",
-            description:
-              "Pemeliharaan backend web, debugging, dan perbaikan tampilan antarmuka.",
-            points: [
-              "Berkontribusi pada pengembangan dan pemeliharaan backend aplikasi web menggunakan PHP dan CodeIgniter.",
-              "Membantu debugging dan perbaikan tampilan (front-end) pada menu dan fitur aplikasi web berdasarkan temuan pengujian.",
-              "Menghubungkan data dari API ke antarmuka aplikasi dan mendukung pengelolaan basis data PostgreSQL.",
-            ],
-          },
-          {
-            title: "Analisis Sistem & Dokumentasi",
-            tag: "Flowchart & ERD",
-            description:
-              "Analisis alur aplikasi dan perancangan diagram sistem pendukung pengujian.",
-            points: [
-              "Menyusun flowchart, ERD, dan diagram sistem untuk mendukung analisis alur aplikasi dan perancangan skenario pengujian.",
-              "Menganalisis proses bisnis dan alur kerja aplikasi untuk memastikan kelayakan sistem.",
-            ],
-          },
-        ],
-        projects: [
-          {
-            name: "OJK (SIGAP)",
-            clientOrSystem: "OJK / SIGAP",
-            role: "Quality Assurance (QA)",
-            description:
-              "Melakukan manual testing dan pengujian fungsional pada sistem OJK (SIGAP). Merancang dokumen skenario pengujian mandiri, memverifikasi alur fitur & validasi form, mengidentifikasi ketidaksesuaian antarmuka, serta menyusun dan melaporkan bugs & error ke tim developer.",
-            tools: [
-              "Manual Testing",
-              "Test Scenario",
-              "Functional Testing",
-              "Bug Reporting",
-              "Dokumentasi",
-            ],
-          },
-          {
-            name: "Bank Indonesia",
-            clientOrSystem: "Bank Indonesia",
-            role: "Quality Assurance (QA)",
-            description:
-              "Melaksanakan pengujian fungsional manual berbasis dokumen skenario uji buatan sendiri pada website Bank Indonesia. Menguji responsivitas antarmuka dan alur fitur, menemukan 30+ bug dan error, serta menyusun laporan pengujian terstruktur untuk developer.",
-            tools: [
-              "Manual Testing",
-              "Test Case Design",
-              "Functional Testing",
-              "Bug Reporting",
-            ],
-          },
-          {
-            name: "Bank J Trust",
-            clientOrSystem: "Bank J Trust",
-            role: "Web Development",
-            description:
-              "Melanjutkan pengembangan dan pemeliharaan menu website menggunakan PHP dan framework CodeIgniter. Menambahkan menu baru, menghubungkan data dari API dengan tampilan, penyesuaian UI menggunakan HTML & CSS, serta membantu pengelolaan query PostgreSQL.",
-            tools: [
-              "PHP",
-              "CodeIgniter",
-              "PostgreSQL",
-              "REST API",
-              "HTML",
-              "CSS",
-            ],
-          },
-        ],
-        responsibilities: [
-          "Menjalankan manual dan functional testing dengan ratusan skenario pengujian pada aplikasi web multi-role, mencakup berbagai fitur, menu, halaman, dan hak akses tiap role pengguna.",
-          "Mengidentifikasi dan mencatat bug ke Excel Log Error beserta bukti screenshot untuk ditindaklanjuti tim developer.",
-          "Menyusun dokumentasi hasil pengujian di Microsoft Word, berisi hasil tes per skenario dan tabel bukti pendukung.",
-          "Menyusun flowchart, ERD, dan diagram sistem untuk mendukung analisis alur aplikasi dan perancangan skenario pengujian.",
-          "Membantu debugging dan perbaikan tampilan (front-end) pada menu dan fitur aplikasi web berdasarkan temuan pengujian.",
-          "Berkontribusi pada pengembangan dan pemeliharaan backend aplikasi web menggunakan PHP dan CodeIgniter.",
-        ],
-        evidenceImages: [],
-      },
-    },
-  ],
+  {
+    id: "exp-1",
+    role: "Junior Web Developer\nt & Manual QA Tester Intern",
+    company: "PT. Mede Media Softika – PKL",
+    period: "Jul 2025 – Jan 2026",
+    duration: "6 Bulan",
+    bullets: [
+      "Manual dan functional testing dengan ratusan skenario pada aplikasi web multi-role, mencakup fitur, menu, halaman, dan hak akses tiap role.",
+      "Mencatat bug ke Excel Log Error beserta screenshot, dan menyusun dokumentasi hasil uji di Microsoft Word.",
+      "Menyusun flowchart, ERD, dan diagram sistem untuk analisis alur aplikasi dan perancangan skenario uji.",
+      "Membantu debugging dan perbaikan front-end, serta pemeliharaan backend PHP CodeIgniter.",
+    ],
+  },
+],
 
   education: [
     {
@@ -646,35 +552,33 @@ export const PORTFOLIO_DATA = {
       year: "27 Oktober 2026",
       credentialId: "16014/H8/CSR/ISUE/V/2026",
       description:
-        "Program IBM SkillsBuild University Education yang diselenggarakan oleh Hacktiv8 Indonesia: menyelesaikan pelatihan intensif 9 jam pembelajaran mengenai AI Agent untuk pemrograman, prompt engineering, otomasi coding, serta pengiriman proyek akhir (final project).",
+        "Program IBM SkillsBuild University Education yang diselenggarakan oleh Hacktiv8 Indonesia: menyelesaikan pelatihan intensif 9 jam pembelajaran mengenai AI Agent untuk pemrograman, prompt ing, otomasi coding, serta pengiriman proyek akhir (final project).",
       skills: [
         "AI Agent",
         "IBM SkillsBuild",
-        "Prompt Engineering",
+        "Prompt ing",
         "Programming",
         "Workflow Automation",
       ],
-      image:
-        "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/hacktiv8-ibm-ai-agent.jpg",
       pdfUrl: "/certificates/hacktiv8-ibm-ai-agent.pdf",
       verifyUrl: "",
     },
     {
       id: "cert-2",
-      name: "Coding Camp: Intro to Software Engineering",
+      name: "Coding Camp: Intro to Software ing",
       issuer: "RevoU",
       year: "30 Oktober 2026",
       credentialId: "CCSE-261026-01-1-00038",
       description:
-        "Sertifikasi kehadiran program kursus online intensif 1 minggu Coding Camp: Intro to Software Engineering yang diselenggarakan oleh RevoU, mempelajari dasar-dasar rekayasa perangkat lunak, arsitektur sistem, dan ekosistem industri teknologi modern.",
+        "Sertifikasi kehadiran program kursus online intensif 1 minggu Coding Camp: Intro to Software ing yang diselenggarakan oleh RevoU, mempelajari dasar-dasar rekayasa perangkat lunak, arsitektur sistem, dan ekosistem industri teknologi modern.",
       skills: [
-        "Software Engineering",
+        "Software ing",
         "Coding Camp",
         "Web Development",
         "Tech Fundamentals",
       ],
-      image:
-        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/revou-intro-software-engineering.jpg",
       pdfUrl: "/certificates/revou-intro-software-engineering.pdf",
       verifyUrl: "",
     },
@@ -695,8 +599,7 @@ export const PORTFOLIO_DATA = {
         "Postman",
         "Bookshelf API",
       ],
-      image:
-        "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/backend-pemula-javascript.jpg",
       pdfUrl: "/certificates/backend-pemula-javascript.pdf",
       verifyUrl: "https://dicoding.com/certificates/JLX1VDJWNZ72",
     },
@@ -715,8 +618,7 @@ export const PORTFOLIO_DATA = {
         "State Management",
         "Controlled Components",
       ],
-      image:
-        "https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/aplikasi-web-react.jpg",
       pdfUrl: "/certificates/aplikasi-web-react.pdf",
       verifyUrl: "https://dicoding.com/certificates/L4PQ96752PO1",
     },
@@ -754,8 +656,7 @@ export const PORTFOLIO_DATA = {
         "Async/Await",
         "Code Quality",
       ],
-      image:
-        "https://images.unsplash.com/photo-1579468118864-1b9ea3c0db4a?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/pemrograman-javascript.jpg",
       pdfUrl: "/certificates/pemrograman-javascript.pdf",
       verifyUrl: "https://dicoding.com/certificates/53XEKV4VVXRN",
     },
@@ -774,8 +675,7 @@ export const PORTFOLIO_DATA = {
         "Responsive Web Design",
         "Web Development",
       ],
-      image:
-        "https://images.unsplash.com/photo-1547658719-da2b51169166?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/dasar-pemrograman-web.jpg",
       pdfUrl: "/certificates/dasar-pemrograman-web.pdf",
       verifyUrl: "https://dicoding.com/certificates/MRZM624ORPYQ",
     },
@@ -796,8 +696,7 @@ export const PORTFOLIO_DATA = {
         "Gen AI di AWS",
         "IAM Security",
       ],
-      image:
-        "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/cloud-gen-ai-aws.jpg",
       pdfUrl: "/certificates/cloud-gen-ai-aws.pdf",
       verifyUrl: "https://dicoding.com/certificates/MRZM6MRRKPYQ",
     },
@@ -816,8 +715,7 @@ export const PORTFOLIO_DATA = {
         "Algoritma",
         "Problem Solving",
       ],
-      image:
-        "https://images.unsplash.com/photo-1509228468518-180dd4864904?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/logika-pemrograman-101.jpg",
       pdfUrl: "/certificates/logika-pemrograman-101.pdf",
       verifyUrl: "https://dicoding.com/certificates/JLX158RRNZ72",
     },
@@ -830,15 +728,14 @@ export const PORTFOLIO_DATA = {
       description:
         "Standar okupasi Pengembang Software: analisis kebutuhan aplikasi dari sisi pengguna & teknis, perancangan diagram alur, pemrograman dasar HTML, CSS, JavaScript, serta pengarsipan dokumentasi teknis perangkat lunak.",
       skills: [
-        "Software Engineering",
+        "Software ing",
         "HTML",
         "CSS",
         "JavaScript",
         "Flowchart",
         "Documentation",
       ],
-      image:
-        "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1000&q=80",
+      image: "/certificates/previews/dasar-pemrograman-software.jpg",
       pdfUrl: "/certificates/dasar-pemrograman-software.pdf",
       verifyUrl: "https://dicoding.com/certificates/4EXG3DV6DZRL",
     },

@@ -1,45 +1,46 @@
-# DESIGN BRIEF — Portfolio Landing Page
+# DESIGN BRIEF — Salsabila Portfolio
 
-## 1. Mood & Referensi
-- Rasa desain: **Apple.com** — tenang, banyak white space, tipografi besar sebagai hero, transisi halus saat scroll.
-- Hindari: gradient ungu-biru default AI tools, drop-shadow berlebihan, icon pack generik, layout "3 kolom fitur + emoji".
+## 1. Visual Direction
+- Gunakan template portfolio yang diberikan sebagai acuan struktur, bukan sebagai sumber branding atau konten.
+- Rasa desain: editorial, modern, clean, premium, dan personal; beri ruang agar foto dan karya menjadi fokus.
+- Hindari dekorasi yang tidak bermakna, angka urut dekoratif, progress bar kemampuan, serta klaim atau statistik yang tidak terverifikasi.
 
-## 2. Prinsip Desain
-1. **Whitespace dulu, dekorasi belakangan.** Kalau ragu, kosongkan — jangan diisi.
-2. **Satu hero statement per section.** 1 kalimat besar, jelas, bukan paragraf panjang.
-3. **Animasi = penekanan, bukan hiasan.** Muncul saat elemen relevan, bukan semua elemen sekaligus goyang.
-4. **Konsistensi grid.** Semua section pakai margin & lebar konten yang sama.
+## 2. Warna
+- Latar: warm off-white (`#F7F7F5`) dan putih (`#FFFFFF`).
+- Teks utama: near-black (`#111111`); teks sekunder abu-abu (`#666666`).
+- Aksen utama: lime (`#C8F169`), digunakan untuk CTA, titik status, dan detail interaksi.
+- Bagian penutup dan sertifikat: near-black (`#161616`) dengan teks putih dan abu.
+- Garis pembatas: `#E6E6E1`.
 
-## 3. Warna
-- Base: putih / off-white (`#FFFFFF`, `#FAFAFA`)
-- Teks utama: hitam pekat lembut (`#111111`), bukan `#000000` murni
-- Teks sekunder: abu (`#6E6E73` — mirip gaya Apple)
-- Accent: **1 warna saja**, dipakai sangat hemat (misal untuk hover/CTA) — contoh: biru elektrik `#0071E3` atau bisa diganti sesuai personal branding.
-- Tidak ada warna ketiga/keempat kecuali untuk status (misal error form).
+## 3. Tipografi
+- Manrope untuk teks umum; Inter Tight untuk display headings.
+- Heading berani, rapat, dan editorial; body copy nyaman dibaca dengan line-height lega.
+- Nama dan role tetap terbaca di seluruh ukuran layar; hindari clipping dan horizontal overflow.
 
-## 4. Tipografi
-- Font sans-serif modern: `Inter`, `SF Pro`-alike (`-apple-system`), atau `General Sans`.
-- Hero heading: besar, bold, tracking rapat (36–72px).
-- Body text: 16–18px, line-height lega (1.5–1.7).
-- Hierarki jelas: max 3 ukuran font per halaman (hero, subheading, body).
+## 4. Struktur
+1. **Navbar** — kapsul tetap di bagian atas, tautan anchor dan CTA Contact.
+2. **Hero** — tiga kolom pada desktop: perkenalan/CTA, foto dan sosial, role serta statistik faktual.
+3. **About** — pernyataan editorial dan narasi singkat yang bersumber dari pengalaman Salsabila.
+4. **Skills** — marquee teknologi dan tiga kelompok: frontend, backend/database, Manual QA Tester/tools.
+5. **Projects** — kartu bertumpuk dengan tangkapan layar, role, stack, dan tautan yang sudah ada.
+6. **Experience** — timeline dengan kontribusi PKL dan dialog detail tanggung jawab.
+7. **Education & Certificates** — riwayat pendidikan dan kartu sertifikat dengan pratinjau dokumen.
+8. **Contact** — email, sosial, dan form kontak yang tetap berfungsi.
 
-## 5. Layout per Section
-1. **Home (Hero)** — nama, satu tagline kuat, CTA scroll ke project. Full-viewport, teks center atau left-aligned besar.
-2. **About** — foto/ilustrasi minimal + 2-3 paragraf singkat, bukan cerita panjang.
-3. **Skill** — grid rapi (ikon/label sederhana, bukan progress bar norak).
-4. **Project** — card besar dengan gambar dominan, hover subtle scale/zoom, klik = detail/link.
-5. **Experience** — timeline vertikal minimal, garis tipis + titik.
-6. **Education** — mirip experience, lebih ringkas.
-7. **Contact** — CTA jelas (email, LinkedIn, GitHub), bukan form ramai.
+## 5. Motion & Interaction
+- Gunakan reveal, parallax hero yang ringan, dan hover transform sebagai bahasa motion yang konsisten.
+- Easing: `cubic-bezier(0.22, 1, 0.36, 1)`.
+- Untuk `prefers-reduced-motion: reduce`, nonaktifkan Lenis, parallax, dan gerakan spasial; pertahankan fade singkat serta feedback penting.
+- Animasi hanya mengubah transform/opacity; hindari animasi layout yang mahal.
+- Custom cursor hanya untuk pointer presisi; tetap sediakan indikator fokus keyboard.
 
-## 6. Animasi
-- Scroll-reveal: fade-in + translateY(20px) → 0, durasi 400-600ms, easing `ease-out`.
-- Sticky nav: muncul background blur saat scroll (glassmorphism tipis, bukan solid warna).
-- Hover project card: scale 1.02–1.05, transisi 300ms.
-- **Aturan:** maksimal 1 jenis animasi per elemen. Tidak ada parallax berlebihan, tidak ada elemen berputar/bounce yang terasa "murah".
+## 6. Responsif & Aksesibilitas
+- Navbar disederhanakan di layar kecil; hero tiga kolom berubah menjadi susunan vertikal.
+- Project cards menjadi alur normal di layar kecil; sertifikat tetap bisa digeser dan dipaginasi.
+- Gunakan semantic headings, label form, alt text, focus-visible, dan target sentuh yang memadai.
+- Pastikan semua informasi penting tetap tersedia tanpa animasi.
 
-## 7. Yang Membuat Ini "Tidak AI Slop"
-- Tidak ada stock icon 3D/emoji sebagai pengganti konten asli.
-- Tidak ada testimonial palsu / placeholder Lorem Ipsum saat rilis.
-- Foto/project asli, bukan mockup generik.
-- Spacing dan alignment presisi (pakai grid 8px system), bukan asal taruh.
+## 7. Konten & Kepercayaan
+- Pertahankan identitas, proyek, pengalaman, pendidikan, sertifikat, email, sosial, dan resume yang sebenarnya.
+- Jangan menyalin branding template, placeholder, rating skill, atau klaim yang belum didukung data.
+- Statistik hanya boleh berasal dari `app/data/portfolio-data.ts` atau catatan pengalaman yang terverifikasi.

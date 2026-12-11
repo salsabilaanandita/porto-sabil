@@ -18,7 +18,7 @@ Portfolio landing page — lihat `PRD.md`, `DESIGN.md`, `SRS.md` untuk detail le
 - Jangan tambah warna baru di luar palet `DESIGN.md` section 3.
 - Jangan tambah animasi/efek yang tidak diminta ("hiasan" tambahan sendiri).
 - Jangan generate ulang seluruh file kalau cuma diminta ubah 1 bagian kecil.
-- Jangan bikin arsitektur/folder structure rumit untuk project static sederhana ini (hindari over-engineering — lihat NFR-02 di `SRS.md`).
+- Jangan bikin arsitektur/folder structure rumit untuk project static sederhana ini (hindari over-ing — lihat NFR-02 di `SRS.md`).
 
 ## Status Project Saat Ini
 - Fase: `development & testing`
@@ -54,7 +54,7 @@ Portfolio landing page — lihat `PRD.md`, `DESIGN.md`, `SRS.md` untuk detail le
 | 2026-09-23 | 8 | Redesain total form Contact menjadi unboxed, cardless & borderless (tanpa kotak card luar dan tanpa border pembungkus luar), input styling Apple/Linear dengan focus ring biru halus, header interaktif dengan badge respon < 24 jam; penghapusan garis border kiri-kanan pada box Email Langsung (hanya border-y atas & bawah bersih); serta pembaruan section Skills dengan logo brand SVG asli tanpa tab filter kategori. | Production build sukses 0 error. |
 | 2026-09-23 | 9 | Sinkronisasi total seluruh data portofolio asli pengguna (Salsabila Anandita Putri — Junior Backend Developer) di `portfolio-data.ts`, pembaruan metadata SEO di `layout.tsx`, navbar initial badge, dan preloader. | Production build sukses 0 error. |
 | 2026-09-23 | 10 | Refaktor total arsitektur data: Semua komponen (Hero, About, Skills, Projects, Gallery, Experience, Education, Contact, Footer) kini 100% mengambil data dinamis dari `app/data/portfolio-data.ts` tanpa teks dummy yang di-hardcode. | Production build sukses 0 error. |
-| 2026-09-23 | 11 | Pembaruan detail pengalaman PKL (PT. Mede Media Softika) di `portfolio-data.ts` dengan penegasan peran Multi-Tasking lintas divisi: QA testing, System Analyst, Frontend (FE), dan Backend (BE) API development. | Production build sukses 0 error. |
+| 2026-09-23 | 11 | Pembaruan detail pengalaman PKL (PT. Mede Media Softika) di `portfolio-data.ts` dengan penegasan peran Multi-Tasking lintas divisi: Manual QA Tester testing, System Analyst, Frontend (FE), dan Backend (BE) API development. | Production build sukses 0 error. |
 | 2026-09-23 | 12 | Standardisasi bahasa 100% konsisten Bahasa Indonesia di seluruh judul, sub-judul, eyebrow tag, running ticker background, navigasi, dan tombol aksi tanpa campuran bahasa yang tidak teratur. | Production build sukses 0 error. |
 | 2026-09-23 | 13 | Penerapan tipografi modern & font persis seperti referensi: Font `Plus Jakarta Sans` & `Space Grotesk` untuk headline tebal uppercase berbobot tinggi (`HI, I'M SALSABILA ANANDITA PUTRI.`), paragraf bersih bernapas lapang, dan pill button `DOWNLOAD RESUME`. | Production build sukses 0 error. |
 | 2026-09-23 | 14 | Sinkronisasi data Skill & Proyek persis dari sumber JS pengguna (`money-tracker-app` dengan live demo Netlify, `inventaris-app`, `aplikasi-kasir`, `aplikasi-perpustakaan`, `weather-app`, `ticketing-flutter` dengan live demo Vercel, `webshop`), tautan GitHub masing-masing proyek, stack teknologi, dan highlights. | Production build sukses 0 error. |

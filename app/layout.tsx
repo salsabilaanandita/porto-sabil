@@ -1,21 +1,14 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Space_Grotesk, Geist_Mono } from "next/font/google";
+import { Inter_Tight, Manrope } from "next/font/google";
 import "./globals.css";
 
-const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-sans",
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
 });
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["600", "700"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const interTight = Inter_Tight({
+  variable: "--font-inter-tight",
   subsets: ["latin"],
 });
 
@@ -45,7 +38,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Salsabila Anandita Putri — Junior Web Developer · Quality Assurance",
     description:
-      "Portofolio Salsabila Anandita Putri — Web Development, Software Testing (QA), System Analysis, dan Database Management.",
+      "Portofolio Salsabila Anandita Putri — Web Development, Software Testing (Manual QA Tester), System Analysis, dan Database Management.",
     type: "website",
   },
 };
@@ -58,9 +51,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${geistMono.variable} scroll-smooth antialiased selection:bg-[#0E1E5B]/15 selection:text-[#0E1E5B] font-sans`}
+      className={`${manrope.variable} ${interTight.variable} antialiased font-sans`}
     >
-      <body className="min-h-screen bg-[#F8F9FB] text-[#0F172A] flex flex-col font-sans">
+      <body className="min-h-screen bg-[#F7F7F5] text-[#111111] flex flex-col font-sans">
         {children}
       </body>
     </html>

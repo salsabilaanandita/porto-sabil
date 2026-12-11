@@ -1,312 +1,496 @@
+
 "use client";
 
-import React, { useState, useEffect } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import dynamic from "next/dynamic";
-import { ExternalLink, X, Eye, ChevronLeft, ChevronRight } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
-import { PORTFOLIO_DATA, Certification } from "../data/portfolio-data";
+import { PORTFOLIO_DATA } from "../data/portfolio-data";
 
-const CertificatePdfViewer = dynamic(() => import("./CertificatePdfViewer"), {
-  ssr: false,
-  loading: () => (
-    <div className="p-10 text-center text-sm text-[#5C677D]">
-      Memuat sertifikat...
-    </div>
-  ),
-});
+const Arrow = () => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+  >
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+);
+
+const styles = `
+/* Certificate Accordion */
+.cx-row {
+  display: flex;
+  gap: 14px;
+  height: 440px;
+  margin-top: 28px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cx-row::-webkit-scrollbar {
+  display: none;
+}
+
+.cx {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 150px;
+  border-radius: 30px;
+  background: #222;
+  overflow: hidden;
+  transition:
+    flex-grow .8s var(--ease),
+    min-width .8s var(--ease),
+    background .4s;
+}
+
+.cx:not(.on):hover {
+  background: #2b2b2b;
+}
+
+.cx.on {
+  flex-grow: 7;
+  min-width: min(960px, 86vw);
+}
+
+/* Closed Panel */
+.cx-head {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 26px 22px;
+  border: 0;
+  background: none;
+  color: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: opacity .3s;
+}
+
+.cx-head .n {
+  font-family: 'Inter Tight', 'Manrope', sans-serif;
+  font-weight: 600;
+  color: #777;
+}
+
+.cx-head .t small {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #888;
+  margin-bottom: 10px;
+}
+
+.cx-head .t b {
+  font-family: 'Inter Tight', 'Manrope', sans-serif;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -.03em;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.cx-head:focus-visible {
+  outline: 2px solid var(--lime);
+  outline-offset: -4px;
+  border-radius: 30px;
+}
+
+.cx.on .cx-head {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Open Panel */
+.cx-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: 30px;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .3s;
+}
+
+.cx.on .cx-body {
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: .25s;
+}
+
+/* Certificate Image */
+.cx-img {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 4 / 2.9;
+  flex: none;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1a1a1a;
+  transform: scale(.96);
+  transition: transform .8s var(--ease);
+}
+
+.cx.on .cx-img {
+  transform: none;
+}
+
+.cx-img img {
+  object-fit: contain;
+}
+
+/* Certificate Details */
+.cx-detail {
+  flex: 1;
+  min-width: 260px;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 18px 10px 0;
+  opacity: 0;
+  transform: translateX(-36px);
+  transition:
+    opacity .5s,
+    transform .8s var(--ease);
+}
+
+.cx.on .cx-detail {
+  opacity: 1;
+  transform: none;
+  transition-delay: .4s;
+}
+
+.cx-detail .meta {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.cx-detail h4 {
+  font-family: 'Inter Tight', 'Manrope', sans-serif;
+  font-size: clamp(24px, 2.2vw, 32px);
+  line-height: 1.05;
+  letter-spacing: -.04em;
+  margin: 14px 0 8px;
+}
+
+.cx-detail .id {
+  font-size: 13px;
+  color: #777;
+  margin-bottom: 16px;
+  word-break: break-all;
+}
+
+.cx-detail .desc {
+  color: #aaa;
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 18px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Skills */
+.cx-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: auto;
+}
+
+.cx-skills span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid #3a3a3a;
+  font-size: 12px;
+  font-weight: 600;
+  color: #ddd;
+}
+
+/* Actions */
+.cx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+  padding-top: 20px;
+}
+
+.cx-actions .link {
+  border-color: #fff;
+  color: #fff;
+  font-size: 14px;
+}
+
+/* Tablet & Mobile */
+@media (max-width: 900px) {
+  .cx-row {
+    flex-direction: column;
+    height: auto;
+    overflow: visible;
+  }
+
+  .cx {
+    flex: none;
+    min-width: 0;
+    height: 84px;
+  }
+
+  .cx.on {
+    min-width: 0;
+    height: auto;
+  }
+
+  .cx-head {
+    justify-content: center;
+    padding: 0 22px;
+  }
+
+  .cx-head .n {
+    display: none;
+  }
+
+  .cx-head .t b {
+    font-size: 17px;
+    -webkit-line-clamp: 1;
+  }
+
+  .cx-head .t small {
+    margin-bottom: 4px;
+  }
+
+  .cx-body {
+    position: relative;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .cx:not(.on) .cx-body {
+    display: none;
+  }
+
+  .cx-img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 2.9;
+  }
+
+  .cx-detail {
+    min-width: 0;
+    padding: 0 8px 8px;
+  }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .cx,
+  .cx-img,
+  .cx-detail,
+  .cx-body,
+  .cx-head {
+    transition: none !important;
+  }
+}
+`;
 
 export default function Education() {
-  const [selectedCert, setSelectedCert] = useState<Certification | null>(null);
-  const [currentPage, setCurrentPage] = useState<number>(1);
-  const ITEMS_PER_PAGE = 5;
+  const certs = PORTFOLIO_DATA.certifications;
+  const [active, setActive] = useState(0);
+  const rowRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedCert(null);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, []);
+  const open = (i: number) => {
+    setActive(i);
 
-  const totalPages = Math.ceil(PORTFOLIO_DATA.certifications.length / ITEMS_PER_PAGE);
-  const paginatedCerts = PORTFOLIO_DATA.certifications.slice(
-    (currentPage - 1) * ITEMS_PER_PAGE,
-    currentPage * ITEMS_PER_PAGE
-  );
+    const el = rowRef.current?.children[i] as
+      | HTMLElement
+      | undefined;
 
-  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE + 1;
-  const endIndex = Math.min(currentPage * ITEMS_PER_PAGE, PORTFOLIO_DATA.certifications.length);
+    setTimeout(() => {
+      el?.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "nearest",
+      });
+    }, 300);
+  };
 
   return (
-    <section
-      id="education"
-      className="py-20 sm:py-28 max-w-6xl mx-auto px-6 sm:px-8 lg:px-12 border-t border-[#E2E8F0]"
-    >
-      <ScrollReveal direction="up">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#0F172A] leading-[1.15] max-w-2xl">
-            Pendidikan formal &amp;{" "}
-            <span className="text-[#0E1E5B]">sertifikasi kompetensi</span>.
-          </h2>
-          <p className="text-xs sm:text-sm text-[#5C677D] max-w-xs leading-relaxed">
-            Latar belakang akademik rekayasa perangkat lunak serta kredensial terverifikasi.
-          </p>
-        </div>
-      </ScrollReveal>
+    <section id="education" className="cert">
+      <style>{styles}</style>
 
-      {/* Formal Education */}
-      <div className="border-t border-[#E2E8F0] mb-16">
-        {PORTFOLIO_DATA.education.map((edu) => (
-          <div
-            key={edu.id}
-            className="py-8 border-b border-[#E2E8F0] grid grid-cols-1 lg:grid-cols-12 gap-6 items-start"
-          >
-            <div className="lg:col-span-4 space-y-1">
-              <span className="text-xs font-mono font-semibold text-[#4D7D82] block">
-                {edu.period}
+      <div className="wrap">
+        {/* Section Heading */}
+        <ScrollReveal direction="up">
+          <div className="sec-h">
+            <div>
+              <span className="eyebrow">
+                Learning in progress
               </span>
-              <h3 className="font-display text-xl sm:text-2xl font-bold text-[#0F172A]">
-                {edu.institution}
-              </h3>
+
+              <h2>
+                Education
+                <span className="g"> &amp; </span>
+                Certificates
+              </h2>
             </div>
 
-            <div className="lg:col-span-8 space-y-2">
-              <p className="text-sm sm:text-base font-semibold text-[#0E1E5B]">
-                {edu.degree}
-              </p>
-              <p className="text-xs sm:text-sm text-[#5C677D] leading-relaxed">
-                {edu.details}
-              </p>
-            </div>
+            <p>
+              Rekayasa perangkat lunak di SMK Wikrama Bogor,
+              dilengkapi sertifikasi kompetensi yang saya peroleh.
+            </p>
           </div>
-        ))}
-      </div>
+        </ScrollReveal>
 
-      {/* Verified Certifications List */}
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-xs font-mono font-semibold uppercase tracking-widest text-[#5C677D]">
-          Sertifikasi Terverifikasi ({PORTFOLIO_DATA.certifications.length})
-        </h3>
-        <span className="text-xs font-mono text-[#94A3B8]">
-          Klik item untuk pratinjau PDF
-        </span>
-      </div>
+        {/* Education Records */}
+        <ScrollReveal direction="up">
+          <div className="education-records">
+            {PORTFOLIO_DATA.education.map((edu) => (
+              <div
+                key={edu.id}
+                data-reveal-item
+                className="education-record"
+              >
+                <span>{edu.period}</span>
 
-      <div className="border-t border-[#E2E8F0]">
-        {paginatedCerts.map((cert, idx) => {
-          const globalIdx = (currentPage - 1) * ITEMS_PER_PAGE + idx;
-          const numberString = globalIdx + 1 < 10 ? `0${globalIdx + 1}` : `${globalIdx + 1}`;
-          return (
-            <div
-              key={`${cert.id}-${globalIdx}`}
-              onClick={() => setSelectedCert(cert)}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  setSelectedCert(cert);
-                }
-              }}
-              className="py-5 border-b border-[#E2E8F0] grid grid-cols-1 lg:grid-cols-12 gap-4 items-center hover:bg-white/80 px-2 -mx-2 rounded-lg transition-colors cursor-pointer group"
-            >
-              <div className="lg:col-span-3 flex items-center gap-3">
-                <span className="text-xs font-mono font-semibold text-[#4D7D82] w-6">
-                  {numberString}
-                </span>
                 <div>
-                  <span className="text-xs font-medium text-[#0F172A] block">
-                    {cert.issuer}
-                  </span>
-                  <span className="text-[11px] font-mono text-[#5C677D]">
-                    {cert.year}
-                  </span>
+                  <h3>{edu.institution}</h3>
+                  <b>{edu.degree}</b>
+                  <p>{edu.details}</p>
                 </div>
               </div>
+            ))}
+          </div>
+        </ScrollReveal>
 
-              <div className="lg:col-span-6">
-                <h4 className="font-display text-base sm:text-lg font-bold text-[#0F172A] group-hover:text-[#0E1E5B] transition-colors">
-                  {cert.name}
-                </h4>
-                <span className="text-[11px] font-mono text-[#5C677D]">
-                  ID: {cert.credentialId}
-                </span>
-              </div>
+        {/* Certificate Heading */}
+        <div className="cert-heading">
+          <h3>Sertifikasi ({certs.length})</h3>
+          <span>Klik sertifikat untuk melihat detailnya</span>
+        </div>
 
-              <div className="lg:col-span-3 flex items-center justify-between lg:justify-end gap-3">
-                <div className="flex flex-wrap gap-1 lg:hidden">
-                  {cert.skills.slice(0, 2).map((skill) => (
-                    <span
-                      key={skill}
-                      className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#EFF2F6] text-[#334155]"
-                    >
-                      {skill}
+        {/* Certificate Accordion */}
+        <div className="cx-row" ref={rowRef}>
+          {certs.map((cert, i) => {
+            const on = active === i;
+            const bodyId = `cert-${cert.id}-${i}`;
+
+            return (
+              <div
+                className={`cx${on ? " on" : ""}`}
+                key={bodyId}
+              >
+                {/* Closed Panel */}
+                <button
+                  type="button"
+                  className="cx-head"
+                  aria-expanded={on}
+                  aria-controls={bodyId}
+                  onClick={() => open(i)}
+                  tabIndex={on ? -1 : 0}
+                >
+                  <span className="n">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+
+                  <span className="t">
+                    <small>{cert.issuer}</small>
+                    <b>{cert.name}</b>
+                  </span>
+                </button>
+
+                {/* Open Panel */}
+                <div
+                  className="cx-body"
+                  id={bodyId}
+                  aria-hidden={!on}
+                >
+                  <div className="cx-img">
+                    <Image
+                      src={cert.image}
+                      alt={`Sertifikat ${cert.name}`}
+                      fill
+                      sizes="(max-width: 900px) 90vw, 560px"
+                      priority={i === 0}
+                    />
+                  </div>
+
+                  <div className="cx-detail">
+                    <span className="meta">
+                      {cert.issuer} ({cert.year})
                     </span>
-                  ))}
+
+                    <h4>{cert.name}</h4>
+
+                    {cert.credentialId && (
+                      <p className="id">
+                        Credential ID: {cert.credentialId}
+                      </p>
+                    )}
+
+                    {cert.description && (
+                      <p className="desc">
+                        {cert.description}
+                      </p>
+                    )}
+
+                    {cert.skills?.length ? (
+                      <div className="cx-skills">
+                        {cert.skills.map((skill) => (
+                          <span key={skill}>{skill}</span>
+                        ))}
+                      </div>
+                    ) : null}
+
+                    <div className="cx-actions">
+                      {cert.verifyUrl && (
+                        <a
+                          className="btn sm"
+                          href={cert.verifyUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={on ? 0 : -1}
+                        >
+                          Verifikasi
+
+                          <span className="ar">
+                            <Arrow />
+                            <Arrow />
+                          </span>
+                        </a>
+                      )}
+
+                      {cert.pdfUrl && (
+                        <a
+                          className="link"
+                          href={cert.pdfUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          tabIndex={on ? 0 : -1}
+                        >
+                          Buka PDF ↗
+                        </a>
+                      )}
+                    </div>
+                  </div>
                 </div>
-                <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#0E1E5B] group-hover:text-[#4D7D82] transition-colors shrink-0">
-                  <Eye className="w-3.5 h-3.5" />
-                  <span>Pratinjau</span>
-                </span>
               </div>
-            </div>
-          );
-        })}
+            );
+          })}
+        </div>
       </div>
-
-      {/* Pagination Controls */}
-      {totalPages > 1 && (
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-8">
-          <div className="text-xs font-mono text-[#5C677D]">
-            Menampilkan <span className="font-semibold text-[#0F172A]">{startIndex}–{endIndex}</span> dari{" "}
-            <span className="font-semibold text-[#0F172A]">{PORTFOLIO_DATA.certifications.length}</span> sertifikat
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setCurrentPage((prev) => Math.max(prev - 1, 1))}
-              disabled={currentPage === 1}
-              aria-label="Halaman sebelumnya"
-              className="w-8 h-8 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#0E1E5B] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center cursor-pointer text-[#0F172A]"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
-
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNum) => {
-              const isActive = pageNum === currentPage;
-              return (
-                <button
-                  key={pageNum}
-                  type="button"
-                  onClick={() => setCurrentPage(pageNum)}
-                  className={`w-8 h-8 rounded-lg text-xs font-mono font-semibold transition-colors cursor-pointer ${
-                    isActive
-                      ? "bg-[#0E1E5B] text-white"
-                      : "border border-[#E2E8F0] bg-white text-[#5C677D] hover:text-[#0F172A]"
-                  }`}
-                >
-                  {pageNum}
-                </button>
-              );
-            })}
-
-            <button
-              type="button"
-              onClick={() => setCurrentPage((prev) => Math.min(prev + 1, totalPages))}
-              disabled={currentPage === totalPages}
-              aria-label="Halaman selanjutnya"
-              className="w-8 h-8 rounded-lg border border-[#E2E8F0] bg-white hover:border-[#0E1E5B] disabled:opacity-40 disabled:pointer-events-none flex items-center justify-center cursor-pointer text-[#0F172A]"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Certificate Modal */}
-      {selectedCert && (
-        <div
-          className="fixed inset-0 z-50 bg-[#0F172A]/60 backdrop-blur-xs flex items-center justify-center p-4 sm:p-6"
-          onClick={() => setSelectedCert(null)}
-        >
-          <div
-            className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[#E2E8F0] shadow-2xl p-6 sm:p-8 relative"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <button
-              type="button"
-              onClick={() => setSelectedCert(null)}
-              aria-label="Tutup modal"
-              className="absolute top-5 right-5 p-2 rounded-full bg-[#F1F5F9] hover:bg-[#E2E8F0] text-[#0F172A] transition-colors cursor-pointer"
-            >
-              <X className="w-4 h-4" />
-            </button>
-
-            <div className="mb-6 pr-10">
-              <span className="text-xs font-mono uppercase tracking-wider text-[#4D7D82] font-semibold block mb-1">
-                {selectedCert.issuer} · {selectedCert.year}
-              </span>
-              <h3 className="font-display text-2xl font-bold text-[#0F172A]">
-                {selectedCert.name}
-              </h3>
-              <p className="text-xs font-mono text-[#5C677D] mt-1">
-                Credential ID: {selectedCert.credentialId}
-              </p>
-            </div>
-
-            <div className="w-full rounded-xl overflow-hidden bg-[#F1F5F9] border border-[#E2E8F0] mb-6">
-              {selectedCert.pdfUrl ? (
-                <CertificatePdfViewer file={selectedCert.pdfUrl} />
-              ) : (
-                <div className="relative aspect-16/10">
-                  <Image
-                    src={selectedCert.image}
-                    alt={selectedCert.name}
-                    fill
-                    sizes="650px"
-                    className="object-cover"
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="space-y-4 mb-6">
-              <p className="text-sm text-[#334155] leading-relaxed">
-                {selectedCert.description}
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {selectedCert.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="text-xs font-mono px-2.5 py-1 rounded bg-[#EFF2F6] text-[#0F172A]"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-5 border-t border-[#E2E8F0]">
-              {selectedCert.pdfUrl ? (
-                <a
-                  href={selectedCert.pdfUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-[#E2E8F0] bg-[#F8F9FB] hover:border-[#0E1E5B] text-xs font-semibold text-[#0F172A] transition-colors"
-                >
-                  <ExternalLink className="w-3.5 h-3.5 text-[#0E1E5B]" />
-                  <span>Buka Dokumen PDF</span>
-                </a>
-              ) : (
-                <div />
-              )}
-
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedCert(null)}
-                  className="px-4 py-2 rounded-lg border border-[#E2E8F0] text-xs font-medium text-[#5C677D] hover:text-[#0F172A] cursor-pointer"
-                >
-                  Tutup
-                </button>
-                {selectedCert.verifyUrl && (
-                  <a
-                    href={selectedCert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-5 py-2 rounded-lg bg-[#0E1E5B] text-white text-xs font-semibold hover:bg-[#162C7A] transition-colors"
-                  >
-                    <span>Verifikasi Kredensial</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </section>
   );
 }
