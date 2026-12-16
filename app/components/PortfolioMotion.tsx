@@ -110,7 +110,7 @@ export default function PortfolioMotion() {
         });
 
       gsap.fromTo(
-        ".pj",
+        ".pr-card",
         reducedMotion ? { opacity: 0 } : { y: 24, opacity: 0 },
         {
           ...(reducedMotion ? {} : { y: 0 }),
@@ -118,7 +118,7 @@ export default function PortfolioMotion() {
           duration: reducedMotion ? 0.24 : 0.75,
           stagger: reducedMotion ? 0.03 : 0.08,
           ease: portfolioEase,
-          scrollTrigger: { trigger: ".stack", start: "top 85%", once: true },
+          scrollTrigger: { trigger: ".pr-stack", start: "top 85%", once: true },
         }
       );
 
